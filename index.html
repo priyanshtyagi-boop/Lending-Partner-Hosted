@@ -188,7 +188,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Active Partner</span>
-            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">ABFL</span>
+            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">FIBE</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
@@ -198,7 +198,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey Steps</span>
-            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">8</span>
+            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">5</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">linear_scale</span>
@@ -208,7 +208,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
-            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">25</span>
+            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">15</span>
           </div>
           <div class="w-9 h-9 rounded bg-secondary-soft text-light-secondary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
@@ -271,7 +271,7 @@
           </a>
         </div>
 
-        <!-- Dynamic Deck Note Banner (e.g., Open Market only notice for VKYC screen in deck) -->
+        <!-- Dynamic Deck Note Banner -->
         <div id="slidesNoteBanner" style="display:none;" class="px-md py-sm rounded-md bg-amber-soft border border-amber-border text-amber-text text-body-sm flex items-center gap-sm">
           <span class="material-symbols-outlined text-body-lg shrink-0" aria-hidden="true">info</span>
           <span id="slidesNoteText"></span>
@@ -332,6 +332,76 @@
     // DEFAULT_DATA — Complete Screen to API Mapping across Partners
     // =========================================================================
     const DEFAULT_DATA = /*__DATA_START__*/{
+  "FIBE": {
+    "whimsicalUrl": "https://whimsical.com/paisabazaar5/fibe-journey-new-2jPLRWoUPzs2Hn4fwT3tdC",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1R3CwCP8Pxz2uL5suf631-XkWSa_2qCG3U5ujFPAWj2s/edit?slide=id.p#slide=id.p",
+    "deckNote": "PB <> FIBE Onboarding Deck: Covers STP Offer Selection, NSTP Bank Statement Upload (for higher loan requests), 3-part KYC Verification, Penny Drop (3-attempt fallback), E-Mandate, App Download & Disbursal.",
+    "screens": [
+      {
+        "name": "ED Submit (Personal & Employment Details)",
+        "apis": "Dedupe API, BRE APIs - Profile Ingestion",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "",
+        "fields": [
+          "Full Name",
+          "PAN",
+          "DOB",
+          "Mobile Number",
+          "Email",
+          "Employment Type",
+          "Monthly Income"
+        ]
+      },
+      {
+        "name": "Bank Statement / AA (NSTP Higher Loan Upgrade)",
+        "apis": "Bank Redirection API, Offer API for Offer",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Triggered when customer opts for a higher loan amount (NSTP flow via Bank Statement / Account Aggregator).",
+        "fields": [
+          "Loan Amount & Tenure (STP)",
+          "Salary Bank Selection",
+          "Account Aggregator / Statement Upload Consent"
+        ]
+      },
+      {
+        "name": "Additional Details & KYC Redirection",
+        "apis": "Additional Page Submit - Update details, kycRedirection API, & for any drop use SSORedirection API",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Includes KYC Verification (Selfie + Digilocker), Bank Details & Penny Drop (fallback after 3 failed attempts), and Auto-Debit E-Mandate on partner side.",
+        "fields": [
+          "Personal & Office Address",
+          "Live Selfie & Digilocker KYC",
+          "Bank Account & IFSC (Penny Drop)",
+          "Auto-Debit E-Mandate Setup"
+        ]
+      },
+      {
+        "name": "Review Plan & Agreement",
+        "apis": "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "",
+        "fields": [
+          "EMI Breakdown Review",
+          "Loan Agreement & Key Documents Consent",
+          "FIBE App Download Check"
+        ]
+      },
+      {
+        "name": "Disbursal OTP",
+        "apis": "Loan Creation API",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "",
+        "fields": [
+          "OTP Input"
+        ]
+      }
+    ]
+  },
   "ABFL": {
     "whimsicalUrl": "https://whimsical.com/paisabazaar5/abfl-pb-JguaEDsZGxwp23F9F1JZ6a",
     "screensDeckUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.h6154fcf08944feeb_3_0#slide=id.h6154fcf08944feeb_3_0",
@@ -472,73 +542,6 @@
       }
     ]
   },
-  "FIBE": {
-    "whimsicalUrl": "",
-    "screensDeckUrl": "",
-    "deckNote": "",
-    "screens": [
-      {
-        "name": "ED Submit",
-        "apis": "Dedupe API, BRE APIs - Profile Ingestion",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "Full Name",
-          "PAN",
-          "DOB",
-          "Mobile Number",
-          "Email",
-          "Employment Type",
-          "Monthly Income"
-        ]
-      },
-      {
-        "name": "Bank Statement / AA",
-        "apis": "Bank Redirection API, Offer API for Offer",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "Bank Selection",
-          "Account Aggregator / Netbanking Consent"
-        ]
-      },
-      {
-        "name": "Additional Details Page",
-        "apis": "Additional Page Submit - Update details, kycRedirection API, & for any drop use SSORedirection API",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "Father/Mother Name",
-          "Marital Status",
-          "Current Address"
-        ]
-      },
-      {
-        "name": "Review Plan",
-        "apis": "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "EMI Breakdown Review",
-          "Key Documents Consent"
-        ]
-      },
-      {
-        "name": "Disbursal OTP",
-        "apis": "Loan Creation API",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "OTP Input"
-        ]
-      }
-    ]
-  },
   "SMFG": {
     "whimsicalUrl": "",
     "screensDeckUrl": "",
@@ -599,12 +602,11 @@
   }
 }/*__DATA_END__*/;
 
-    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v5"/*__STORAGE_END__*/;
+    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v6"/*__STORAGE_END__*/;
     let data = loadData();
-    let activePartner = "ABFL";
+    let activePartner = "FIBE";
     if (!data[activePartner]) activePartner = Object.keys(data)[0];
     let editMode = false;
-    // OPEN_MARKET shows all steps including Open Market-only VKYC; PRE_APPROVED hides Open Market-only steps & VKYC screen preview
     let journeyMode = "OPEN_MARKET";
 
     function loadData() {
@@ -738,7 +740,8 @@
     function renderTabs() {
       const wrap = document.getElementById("partnerTabs");
       wrap.innerHTML = "";
-      Object.keys(data).forEach((partner) => {
+      ["ABFL", "FIBE", "SMFG", "AXIS", ...Object.keys(data).filter((k) => !["ABFL", "FIBE", "SMFG", "AXIS"].includes(k))].forEach((partner) => {
+        if (!data[partner]) return;
         const isActive = partner === activePartner;
         const btn = document.createElement("button");
         btn.setAttribute("role", "tab");
@@ -843,7 +846,6 @@
       const container = document.getElementById("slidesContainer");
       const openLink = document.getElementById("slidesOpenLink");
       if (url) {
-        // If user switches to PA / Non-Open Market mode on ABFL, don't deep-link onto the VKYC slide
         const stripVkycSlide = hasOM && journeyMode === "PRE_APPROVED";
         const embedUrl = normalizeEmbedUrl(url, stripVkycSlide);
         container.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allowfullscreen title="${escapeHtml(activePartner)} Journey UI Screens"></iframe>`;
@@ -1148,7 +1150,7 @@
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
       data = structuredClone(DEFAULT_DATA);
-      activePartner = "ABFL";
+      activePartner = "FIBE";
       journeyMode = "OPEN_MARKET";
       renderAll();
       showToast("Reset to default");
