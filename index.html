@@ -1,635 +1,1023 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Screen to API Mapping — Partner Flows</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --radius: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    header h1 { font-size: 1.2rem; font-weight: 700; }
-    header p { font-size: 0.85rem; color: var(--muted); }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* Buttons */
-    .btn {
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn:hover { background: #f1f5f9; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger { color: var(--danger); border-color: #fecaca; }
-    .btn-danger:hover { background: #fef2f2; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-
-    /* Container */
-    main { max-width: 1120px; margin: 24px auto; padding: 0 20px 60px; }
-
-    /* Partner Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 24px;
-      overflow-x: auto;
-    }
-    .tab-btn {
-      padding: 10px 20px;
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -2px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    /* Cards & Sections */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .section-title { font-size: 1rem; font-weight: 700; }
-
-    /* Whimsical Embed */
-    .whimsical-controls {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .input {
-      flex: 1;
-      min-width: 240px;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      outline: none;
-    }
-    .input:focus { border-color: var(--primary); }
-    .whimsical-frame-wrap {
-      width: 100%;
-      height: 460px;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-soft': '#E8F3F0',
+            'secondary-soft': '#EEF0FF',
+            'light-primary': '#005C55',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#0F766E',
+            'light-on-primary-container': '#A3FAEF',
+            'light-secondary': '#4B41E1',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E2DFFF',
+            'light-on-secondary-container': '#1D00A5',
+            'light-tertiary': '#7F4025',
+            'light-on-tertiary': '#FFFFFF',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F7FAF8',
+            'light-on-background': '#181C1C',
+            'light-surface': '#F7FAF8',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F1F4F3',
+            'light-surface-container': '#EBEFED',
+            'light-surface-container-high': '#E5E9E7',
+            'light-surface-container-highest': '#E0E3E1',
+            'light-on-surface': '#181C1C',
+            'light-on-surface-variant': '#3E4947',
+            'light-outline': '#6E7977',
+            'light-outline-variant': '#BDC9C6',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            'section': '40px',
+          },
+          fontFamily: {
+            'headline': ['"Outfit"', 'sans-serif'],
+            'body': ['"Geist"', 'sans-serif'],
+            'label': ['"Geist"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style id="base-styles">
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
       overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-    .whimsical-frame-wrap iframe {
+    [hidden] { display: none !important; }
+    .embed-frame-wrap iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 24px;
-    }
-
-    /* Screen Cards */
-    .screens-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .screen-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      background: var(--surface);
-      transition: border-color 0.15s ease;
-    }
-    .screen-card.inactive {
-      opacity: 0.65;
-      background: #fcfcfd;
-    }
-    .screen-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .screen-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .step-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .screen-name {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .field-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 4px;
-      margin-top: 10px;
-    }
-    .api-box {
-      background: #f1f5f9;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.83rem;
-      color: #1e293b;
-      white-space: pre-wrap;
-    }
-    .editable-input, .editable-textarea {
+    .screen-preview iframe {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-family: inherit;
-    }
-    .editable-textarea {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      min-height: 54px;
-      resize: vertical;
-    }
-
-    /* Required UI Fields Tags */
-    .tags-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: #1e40af;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-    .tag button {
-      background: none;
+      height: 380px;
       border: none;
-      color: #1e40af;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.85rem;
-      line-height: 1;
     }
-    .add-field-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      max-width: 380px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; }
-
-    .toggle-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      cursor: pointer;
+    .screen-preview img {
+      max-width: 100%;
+      max-height: 420px;
+      display: block;
+      margin: 0 auto;
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-lg py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-md bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-light-on-surface">Screen to API Mapping</h1>
+            <p class="text-body-sm text-light-on-surface-variant">Partner-wise customer journeys, Whimsical flows, UI screen decks &amp; required fields</p>
+          </div>
+        </div>
 
-<header>
-  <div>
-    <h1>Screen to API Mapping</h1>
-    <p>Partner-wise customer journeys, Whimsical flows &amp; required UI fields</p>
-  </div>
-  <div class="header-actions">
-    <button class="btn" id="toggleEditBtn" onclick="toggleEditMode()">Edit Mode: OFF</button>
-    <button class="btn" onclick="copyConfigJSON()">Copy JSON for GitHub</button>
-    <button class="btn btn-danger" onclick="resetToDefault()">Reset</button>
-  </div>
-</header>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button id="toggleEditBtn" onclick="toggleEditMode()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">edit_note</span>
+            <span id="toggleEditLabel">Edit Mode: OFF</span>
+          </button>
 
-<main>
-  <!-- Partner Tabs -->
-  <div class="tabs" id="partnerTabs"></div>
+          <button onclick="downloadUpdatedHTML()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+            <span>Download Updated HTML</span>
+          </button>
 
-  <!-- Whimsical Flow Section -->
-  <section class="card">
-    <div class="section-header">
-      <div class="section-title" id="whimsicalTitle">Whimsical Flow</div>
-      <a id="whimsicalOpenLink" href="#" target="_blank" rel="noopener" class="btn btn-sm" style="display:none;">Open in Whimsical ↗</a>
-    </div>
-    <div class="whimsical-controls">
-      <input
-        type="url"
-        id="whimsicalInput"
-        class="input"
-        placeholder="Paste Whimsical share or embed URL (e.g. https://whimsical.com/embed/...)"
-      />
-      <button class="btn btn-primary" onclick="saveWhimsicalUrl()">Save Flow</button>
-      <button class="btn" onclick="clearWhimsicalUrl()">Clear</button>
-    </div>
-    <div class="whimsical-frame-wrap" id="whimsicalContainer"></div>
-  </section>
+          <button onclick="copyConfigJSON()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">data_object</span>
+            <span>Copy JSON</span>
+          </button>
 
-  <!-- UI Screens & API Mapping Section -->
-  <section class="card">
-    <div class="section-header">
-      <div class="section-title" id="screensTitle">UI Screens &amp; API Mapping</div>
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <label class="toggle-label">
-          <input type="checkbox" id="hideInactiveToggle" onchange="renderScreens()" />
-          Hide screens without APIs
-        </label>
-        <button class="btn btn-primary btn-sm" onclick="addScreen()">+ Add Screen</button>
+          <button onclick="resetToDefault()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-error border border-light-error-container font-label text-label-md hover:bg-light-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">restart_alt</span>
+            <span>Reset</span>
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="screens-grid" id="screensContainer"></div>
-  </section>
-</main>
+    </header>
 
-<div class="toast" id="toast"></div>
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-lg py-lg flex flex-col gap-lg">
+      <!-- Partner Tabs & Actions Bar -->
+      <section class="flex flex-wrap items-center justify-between gap-md">
+        <div id="partnerTabs" role="tablist" aria-label="Partner flows" class="inline-flex flex-wrap items-center gap-xs p-xs rounded-md bg-light-surface-container border border-light-outline-variant"></div>
 
-<script>
-  // =========================================================================
-  // EDITABLE DATA — Update this object directly before pushing to GitHub/Vercel
-  // =========================================================================
-  const DEFAULT_DATA = {
-    ABFL: {
-      whimsicalUrl: "",
-      screens: [
-        { name: "ED Submit", apis: "BRE APIs - [...]", fields: ["Full Name", "PAN", "DOB", "Mobile Number", "Email", "Employment Type", "Monthly Income"] },
-        { name: "Bank Statement / AA", apis: "-", fields: [] },
-        { name: "Offer Selection", apis: "Digilocker Redirection [...]", fields: ["Loan Amount", "Tenure Selection"] },
-        { name: "Additional Details Page", apis: "-", fields: [] },
-        { name: "Address Page", apis: "-", fields: [] },
-        { name: "Selfie", apis: "-", fields: [] },
-        { name: "Reference Page", apis: "DKYC to share all details captured - unifiedkyc, unifiedkyc Polling", fields: ["Reference Name", "Relationship", "Reference Mobile"] },
-        { name: "Bank Details Page", apis: "Penny Drop - imps", fields: ["Account Holder Name", "Account Number", "IFSC Code"] },
-        { name: "Mandate Widget", apis: "Mandate - createmandate, fetchmandate Polling", fields: ["Mandate Mode (eNACH / UPI)", "Bank Verification"] },
-        { name: "Review Plan", apis: "generatekfs, sanctionletter, loanagreement", fields: ["KFS Consent", "Sanction Letter Consent", "Loan Agreement Consent"] },
-        { name: "VKYC", apis: "Use Link from unifiedkyc, check status via unifiedkyc Polling", fields: ["Original PAN", "Camera & Mic Permission"] },
-        { name: "Disbursal OTP", apis: "Loan Disbursement API", fields: ["OTP Input"] }
-      ]
-    },
-    FIBE: {
-      whimsicalUrl: "",
-      screens: [
-        { name: "ED Submit", apis: "Dedupe API, BRE APIs - Profile Ingestion", fields: ["Full Name", "PAN", "DOB", "Mobile Number", "Email", "Employment Type", "Monthly Income"] },
-        { name: "Bank Statement / AA", apis: "Bank Redirection API, Offer API for Offer", fields: ["Bank Name", "AA / Netbanking Consent"] },
-        { name: "Offer Selection", apis: "-", fields: ["Loan Amount", "Tenure Selection"] },
-        { name: "Additional Details Page", apis: "Additional Page Submit - Update details, kycRedirection API, & for any drop use SSORedirection API", fields: ["Father/Mother Name", "Marital Status", "Current Address"] },
-        { name: "Address Page", apis: "-", fields: [] },
-        { name: "Selfie", apis: "-", fields: [] },
-        { name: "Reference Page", apis: "-", fields: [] },
-        { name: "Bank Details Page", apis: "-", fields: [] },
-        { name: "Mandate Widget", apis: "-", fields: [] },
-        { name: "Review Plan", apis: "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check", fields: ["EMI Summary Review", "Document Consent"] },
-        { name: "VKYC", apis: "-", fields: [] },
-        { name: "Disbursal OTP", apis: "Loan Creation API", fields: ["OTP Input"] }
-      ]
-    },
-    SMFG: {
-      whimsicalUrl: "",
-      screens: [
-        { name: "ED Submit", apis: "BRE APIs - SoftOffer, Status Polling", fields: ["Full Name", "PAN", "DOB", "Mobile Number", "Email", "Monthly Income"] },
-        { name: "Bank Statement / AA", apis: "-", fields: [] },
-        { name: "Offer Selection", apis: "Digilocker and Selfie Redirection - initiateekyc, fetchekyc", fields: ["Loan Amount", "Tenure", "Digilocker Consent", "Live Selfie"] },
-        { name: "Additional Details Page", apis: "-", fields: [] },
-        { name: "Address Page", apis: "-", fields: [] },
-        { name: "Selfie", apis: "-", fields: [] },
-        { name: "Reference Page", apis: "-", fields: [] },
-        { name: "Bank Details Page", apis: "App Push API all details of Reference and Bank Details [...]", fields: ["Reference Name & Mobile", "Account Number", "IFSC Code"] },
-        { name: "Mandate Widget", apis: "Mandate - initiateMandate, FetchMandate for Polling", fields: ["Mandate Mode", "Bank Auth"] },
-        { name: "Review Plan", apis: "-", fields: ["Loan Summary Consent"] },
-        { name: "VKYC", apis: "-", fields: [] },
-        { name: "Disbursal OTP", apis: "-", fields: ["OTP Input"] }
-      ]
-    }
-  };
+        <div class="flex items-center gap-sm">
+          <button onclick="addPartner()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span>Add Partner</span>
+          </button>
 
-  const STORAGE_KEY = "screen_api_mapping_v1";
-  let data = loadData();
-  let activePartner = Object.keys(data)[0];
-  let editMode = false;
+          <button id="deletePartnerBtn" onclick="deleteCurrentPartner()" style="display:none;" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-error border border-light-error-container font-label text-label-md hover:bg-light-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+            <span>Delete Tab</span>
+          </button>
+        </div>
+      </section>
 
-  function loadData() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : structuredClone(DEFAULT_DATA);
-    } catch {
-      return structuredClone(DEFAULT_DATA);
-    }
-  }
-
-  function persist() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }
-
-  function showToast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg;
-    el.classList.add("show");
-    setTimeout(() => el.classList.remove("show"), 2200);
-  }
-
-  function toggleEditMode() {
-    editMode = !editMode;
-    const btn = document.getElementById("toggleEditBtn");
-    btn.textContent = `Edit Mode: ${editMode ? "ON" : "OFF"}`;
-    btn.classList.toggle("btn-primary", editMode);
-    renderScreens();
-  }
-
-  function renderTabs() {
-    const wrap = document.getElementById("partnerTabs");
-    wrap.innerHTML = "";
-    Object.keys(data).forEach((partner) => {
-      const btn = document.createElement("button");
-      btn.className = `tab-btn ${partner === activePartner ? "active" : ""}`;
-      btn.textContent = partner;
-      btn.onclick = () => {
-        activePartner = partner;
-        renderAll();
-      };
-      wrap.appendChild(btn);
-    });
-  }
-
-  function normalizeWhimsicalEmbed(url) {
-    if (!url) return "";
-    // Convert standard whimsical.com/<slug> links to /embed/<slug> if needed
-    if (url.includes("whimsical.com/") && !url.includes("/embed/")) {
-      return url.replace("whimsical.com/", "whimsical.com/embed/");
-    }
-    return url;
-  }
-
-  function renderWhimsical() {
-    const partnerObj = data[activePartner];
-    document.getElementById("whimsicalTitle").textContent = `${activePartner} — Whimsical Flow`;
-    document.getElementById("whimsicalInput").value = partnerObj.whimsicalUrl || "";
-
-    const container = document.getElementById("whimsicalContainer");
-    const openLink = document.getElementById("whimsicalOpenLink");
-
-    if (partnerObj.whimsicalUrl) {
-      const embedUrl = normalizeWhimsicalEmbed(partnerObj.whimsicalUrl);
-      container.innerHTML = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
-      openLink.href = partnerObj.whimsicalUrl;
-      openLink.style.display = "inline-block";
-    } else {
-      container.innerHTML = `
-        <div class="empty-state">
-          No Whimsical flow linked for <strong>${activePartner}</strong> yet.<br />
-          Paste a Whimsical share or embed URL above and click <strong>Save Flow</strong>.
-        </div>`;
-      openLink.style.display = "none";
-    }
-  }
-
-  function saveWhimsicalUrl() {
-    const val = document.getElementById("whimsicalInput").value.trim();
-    data[activePartner].whimsicalUrl = val;
-    persist();
-    renderWhimsical();
-    showToast(`Saved Whimsical flow for ${activePartner}`);
-  }
-
-  function clearWhimsicalUrl() {
-    data[activePartner].whimsicalUrl = "";
-    persist();
-    renderWhimsical();
-    showToast(`Cleared Whimsical flow for ${activePartner}`);
-  }
-
-  function renderScreens() {
-    const partnerObj = data[activePartner];
-    const hideInactive = document.getElementById("hideInactiveToggle").checked;
-    document.getElementById("screensTitle").textContent = `${activePartner} — UI Screens & Required Fields`;
-
-    const container = document.getElementById("screensContainer");
-    container.innerHTML = "";
-
-    partnerObj.screens.forEach((screen, idx) => {
-      const isInactive = !screen.apis || screen.apis.trim() === "-";
-      if (hideInactive && isInactive) return;
-
-      const card = document.createElement("div");
-      card.className = `screen-card ${isInactive ? "inactive" : ""}`;
-
-      if (editMode) {
-        card.innerHTML = `
-          <div class="screen-top">
-            <div class="screen-name-wrap" style="flex:1;">
-              <span class="step-badge">Step ${idx + 1}</span>
-              <input class="editable-input" value="${escapeHtml(screen.name)}" onchange="updateScreen(${idx}, 'name', this.value)" />
-            </div>
-            <button class="btn btn-danger btn-sm" onclick="deleteScreen(${idx})">Delete</button>
+      <!-- Partner Summary Strip -->
+      <section aria-label="Partner overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Active Partner</span>
+            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">AXIS</span>
           </div>
-          <div class="field-label">Mapped APIs</div>
-          <textarea class="editable-textarea" onchange="updateScreen(${idx}, 'apis', this.value)">${escapeHtml(screen.apis)}</textarea>
-          <div class="field-label">Required UI Fields</div>
-          <div class="tags-wrap">
-            ${screen.fields.map((f, fIdx) => `
-              <span class="tag">${escapeHtml(f)} <button onclick="removeField(${idx}, ${fIdx})" title="Remove">×</button></span>
-            `).join("")}
+          <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
           </div>
-          <div class="add-field-row">
-            <input class="editable-input" id="newField-${idx}" placeholder="Add required field (e.g. PAN)" onkeydown="if(event.key==='Enter') addField(${idx})" />
-            <button class="btn btn-sm" onclick="addField(${idx})">Add</button>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey Steps</span>
+            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">2</span>
           </div>
-        `;
-      } else {
-        card.innerHTML = `
-          <div class="screen-top">
-            <div class="screen-name-wrap">
-              <span class="step-badge">Step ${idx + 1}</span>
-              <span class="screen-name">${escapeHtml(screen.name)}</span>
+          <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">linear_scale</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
+            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">11</span>
+          </div>
+          <div class="w-9 h-9 rounded bg-secondary-soft text-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Linked Visuals</span>
+            <span id="statVisualsStatus" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2 / 2 Linked</span>
+          </div>
+          <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">slideshow</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 1. Whimsical Flow Section -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">account_tree</span>
+            <div class="flex flex-col">
+              <h2 id="whimsicalTitle" class="font-headline text-headline-sm text-light-on-surface">Whimsical Flow</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Interactive end-to-end journey flow diagram</p>
             </div>
           </div>
-          <div class="field-label">Mapped APIs</div>
-          <div class="api-box">${escapeHtml(screen.apis || "-")}</div>
-          <div class="field-label">Required UI Fields</div>
-          <div class="tags-wrap">
-            ${screen.fields.length
-              ? screen.fields.map((f) => `<span class="tag">${escapeHtml(f)}</span>`).join("")
-              : `<span style="font-size:0.82rem; color:var(--muted);">No fields specified</span>`
+          <a id="whimsicalOpenLink" href="#" target="_blank" rel="noopener" style="display:none;" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span>Open in Whimsical</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <div id="whimsicalControls" style="display:none;" class="flex flex-wrap items-center gap-sm">
+          <input type="url" id="whimsicalInput" class="flex-1 min-w-[240px] px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none" placeholder="Paste Whimsical link (e.g. https://whimsical.com/workspace/board-name-ID)">
+          <button onclick="savePartnerUrl('whimsicalUrl', 'whimsicalInput', 'Whimsical flow')" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span>Save Flow</span>
+          </button>
+          <button onclick="clearPartnerUrl('whimsicalUrl', 'Whimsical flow')" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div id="whimsicalContainer" class="embed-frame-wrap w-full h-[500px] rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low flex items-center justify-center overflow-hidden"></div>
+      </section>
+
+      <!-- 2. UI Screens Deck (Google Slides / Figma) Section -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">co_present</span>
+            <div class="flex flex-col">
+              <h2 id="slidesTitle" class="font-headline text-headline-sm text-light-on-surface">Journey UI Screens</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Interactive Google Slides / Figma UI screens walkthrough</p>
+            </div>
+          </div>
+          <a id="slidesOpenLink" href="#" target="_blank" rel="noopener" style="display:none;" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span>Open Full Deck</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <div id="slidesControls" style="display:none;" class="flex flex-wrap items-center gap-sm">
+          <input type="url" id="slidesInput" class="flex-1 min-w-[240px] px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-primary-soft focus:outline-none" placeholder="Paste Google Slides or Figma link (e.g. https://docs.google.com/presentation/d/...)">
+          <button onclick="savePartnerUrl('screensDeckUrl', 'slidesInput', 'UI Screens deck')" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span>Save Deck</span>
+          </button>
+          <button onclick="clearPartnerUrl('screensDeckUrl', 'UI Screens deck')" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div id="slidesContainer" class="embed-frame-wrap w-full h-[500px] rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low flex items-center justify-center overflow-hidden"></div>
+      </section>
+
+      <!-- 3. Active Journey Steps & Required Fields -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">view_timeline</span>
+            <div class="flex flex-col">
+              <h2 id="screensTitle" class="font-headline text-headline-sm text-light-on-surface">Active Journey Steps &amp; Required Fields</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Only steps part of this partner's journey are listed (steps marked "-" are excluded).</p>
+            </div>
+          </div>
+          <button onclick="addScreen()" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">add</span>
+            <span>Add Journey Step</span>
+          </button>
+        </div>
+
+        <div id="screensContainer" class="flex flex-col gap-md"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-lg right-lg z-50 px-md py-sm rounded bg-light-on-surface text-light-surface font-label text-label-md opacity-0 pointer-events-none transition-opacity duration-surface-enter ease-surface-enter"></div>
+
+  <script id="appScript">
+    // =========================================================================
+    // DEFAULT_DATA — Complete Screen to API Mapping across Partners
+    // =========================================================================
+    const DEFAULT_DATA = /*__DATA_START__*/{
+  "AXIS": {
+    "whimsicalUrl": "https://whimsical.com/paisabazaar5/axis-journey-new-SYVBTxWe1dww1ebMXihf1S",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1F9RRkygP3q_WjK9VDTeUjxr0xKVGT7G1bJ39t1V1qIc/edit?slide=id.h56fbfa641a51dfaf_0_3#slide=id.h56fbfa641a51dfaf_0_3",
+    "screens": [
+      {
+        "name": "ED Submit (PD, ED & Quotes Selection)",
+        "apis": "Dedupe & Application Creation - APP INIT, CDD , BRE APIs - Initial Offer",
+        "screenUrl": "",
+        "fields": [
+          "Full Name",
+          "PAN",
+          "DOB",
+          "Mobile Number",
+          "Email",
+          "Employment Type",
+          "Monthly Income"
+        ]
+      },
+      {
+        "name": "Review Plan & Axis Navigator",
+        "apis": "Navigator Init",
+        "screenUrl": "",
+        "fields": [
+          "Loan Amount & Tenure Selection",
+          "KFS Consent",
+          "UPI / E-Mandate",
+          "NTB/ETB KYC (eKYC / vKYC / BANK_KYC_BY_OTP)"
+        ]
+      }
+    ]
+  },
+  "ABFL": {
+    "whimsicalUrl": "",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.g38360e4052b_0_39#slide=id.g38360e4052b_0_39",
+    "screens": [
+      {
+        "name": "ED Submit",
+        "apis": "BRE APIs - Decision Engine + getcreditOffer Polling",
+        "screenUrl": "",
+        "fields": [
+          "Full Name",
+          "PAN",
+          "DOB",
+          "Mobile Number",
+          "Email",
+          "Employment Type",
+          "Monthly Income"
+        ]
+      },
+      {
+        "name": "Offer Selection",
+        "apis": "Digilocker Redirection - createprofile + fetchprofile Polling",
+        "screenUrl": "",
+        "fields": [
+          "Loan Amount",
+          "Tenure Selection",
+          "Digilocker KYC Consent"
+        ]
+      },
+      {
+        "name": "Reference Page",
+        "apis": "DKYC to share all details captured - unifiedkyc, unifiedkyc Polling",
+        "screenUrl": "",
+        "fields": [
+          "Reference 1 Name & Mobile",
+          "Reference 2 Name & Mobile",
+          "Relationship"
+        ]
+      },
+      {
+        "name": "Bank Details Page",
+        "apis": "Penny Drop - imps",
+        "screenUrl": "",
+        "fields": [
+          "Account Holder Name",
+          "Account Number",
+          "IFSC Code"
+        ]
+      },
+      {
+        "name": "Mandate Widget",
+        "apis": "Mandate - createmandate, fetchmandate Polling",
+        "screenUrl": "",
+        "fields": [
+          "Mandate Mode (eNACH / UPI)",
+          "Bank Authentication"
+        ]
+      },
+      {
+        "name": "Review Plan",
+        "apis": "generatekfs, sanctionletter, loanagreement",
+        "screenUrl": "",
+        "fields": [
+          "KFS Consent",
+          "Sanction Letter Consent",
+          "Loan Agreement Consent"
+        ]
+      },
+      {
+        "name": "VKYC",
+        "apis": "Use Link from unifiedkyc, check status via unifiedkyc Polling",
+        "screenUrl": "",
+        "fields": [
+          "Original PAN",
+          "KYC Identity Verification",
+          "Camera & Mic Permission"
+        ]
+      },
+      {
+        "name": "Disbursal OTP",
+        "apis": "Loan Disbursement API",
+        "screenUrl": "",
+        "fields": [
+          "OTP Input"
+        ]
+      }
+    ]
+  },
+  "FIBE": {
+    "whimsicalUrl": "",
+    "screensDeckUrl": "",
+    "screens": [
+      {
+        "name": "ED Submit",
+        "apis": "Dedupe API, BRE APIs - Profile Ingestion",
+        "screenUrl": "",
+        "fields": [
+          "Full Name",
+          "PAN",
+          "DOB",
+          "Mobile Number",
+          "Email",
+          "Employment Type",
+          "Monthly Income"
+        ]
+      },
+      {
+        "name": "Bank Statement / AA",
+        "apis": "Bank Redirection API, Offer API for Offer",
+        "screenUrl": "",
+        "fields": [
+          "Bank Selection",
+          "Account Aggregator / Netbanking Consent"
+        ]
+      },
+      {
+        "name": "Additional Details Page",
+        "apis": "Additional Page Submit - Update details, kycRedirection API, & for any drop use SSORedirection API",
+        "screenUrl": "",
+        "fields": [
+          "Father/Mother Name",
+          "Marital Status",
+          "Current Address"
+        ]
+      },
+      {
+        "name": "Review Plan",
+        "apis": "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check",
+        "screenUrl": "",
+        "fields": [
+          "EMI Breakdown Review",
+          "Key Documents Consent"
+        ]
+      },
+      {
+        "name": "Disbursal OTP",
+        "apis": "Loan Creation API",
+        "screenUrl": "",
+        "fields": [
+          "OTP Input"
+        ]
+      }
+    ]
+  },
+  "SMFG": {
+    "whimsicalUrl": "",
+    "screensDeckUrl": "",
+    "screens": [
+      {
+        "name": "ED Submit",
+        "apis": "BRE APIs - SoftOffer, Status Polling",
+        "screenUrl": "",
+        "fields": [
+          "Full Name",
+          "PAN",
+          "DOB",
+          "Mobile Number",
+          "Email",
+          "Monthly Income"
+        ]
+      },
+      {
+        "name": "Offer Selection",
+        "apis": "Digilocker and Selfie Redirection - initiateekyc, fetchekyc for Polling",
+        "screenUrl": "",
+        "fields": [
+          "Loan Amount",
+          "Tenure",
+          "Digilocker Consent",
+          "Live Selfie"
+        ]
+      },
+      {
+        "name": "Bank Details Page",
+        "apis": "App Push API all details of Reference and Bank Details to be shared in this",
+        "screenUrl": "",
+        "fields": [
+          "Reference Name & Mobile",
+          "Account Number",
+          "IFSC Code"
+        ]
+      },
+      {
+        "name": "Mandate Widget",
+        "apis": "Mandate - initiateMandate, FetchMandate for Polling",
+        "screenUrl": "",
+        "fields": [
+          "Mandate Mode",
+          "Bank Auth"
+        ]
+      }
+    ]
+  }
+}/*__DATA_END__*/;
+
+    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v4"/*__STORAGE_END__*/;
+    let data = loadData();
+    let activePartner = "AXIS";
+    if (!data[activePartner]) activePartner = Object.keys(data)[0];
+    let editMode = false;
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(saved);
+        Object.keys(DEFAULT_DATA).forEach((key) => {
+          if (!parsed[key]) {
+            parsed[key] = structuredClone(DEFAULT_DATA[key]);
+          } else {
+            if (!parsed[key].whimsicalUrl && DEFAULT_DATA[key].whimsicalUrl) {
+              parsed[key].whimsicalUrl = DEFAULT_DATA[key].whimsicalUrl;
             }
-          </div>
+            if (!parsed[key].screensDeckUrl && DEFAULT_DATA[key].screensDeckUrl) {
+              parsed[key].screensDeckUrl = DEFAULT_DATA[key].screensDeckUrl;
+            }
+          }
+        });
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      const btn = document.getElementById("toggleEditBtn");
+      const label = document.getElementById("toggleEditLabel");
+      label.textContent = `Edit Mode: ${editMode ? "ON" : "OFF"}`;
+      if (editMode) {
+        btn.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "border-light-outline-variant", "hover:bg-light-surface-container-low");
+        btn.classList.add("bg-light-primary", "text-light-on-primary", "border-light-primary", "hover:bg-light-primary-container");
+      } else {
+        btn.classList.remove("bg-light-primary", "text-light-on-primary", "border-light-primary", "hover:bg-light-primary-container");
+        btn.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "border-light-outline-variant", "hover:bg-light-surface-container-low");
+      }
+      document.getElementById("deletePartnerBtn").style.display = editMode ? "inline-flex" : "none";
+      renderAll();
+    }
+
+    function addPartner() {
+      const name = prompt("Enter Partner Name (e.g. IDFC, KREDITBEE):");
+      if (!name) return;
+      const clean = name.trim().toUpperCase();
+      if (!clean) return;
+      if (data[clean]) {
+        activePartner = clean;
+        renderAll();
+        return;
+      }
+      data[clean] = {
+        whimsicalUrl: "",
+        screensDeckUrl: "",
+        screens: [
+          { name: "ED Submit", apis: "Partner Eligibility / BRE API", screenUrl: "", fields: ["PAN", "Mobile Number"] }
+        ]
+      };
+      activePartner = clean;
+      persist();
+      renderAll();
+      showToast(`Added ${clean} tab`);
+    }
+
+    function deleteCurrentPartner() {
+      if (Object.keys(data).length <= 1) {
+        alert("At least one partner tab must remain.");
+        return;
+      }
+      if (!confirm(`Delete the ${activePartner} tab and all its steps?`)) return;
+      delete data[activePartner];
+      activePartner = Object.keys(data)[0];
+      persist();
+      renderAll();
+    }
+
+    function getActiveScreens(partner) {
+      return (data[partner]?.screens || []).filter(
+        (s) => s.apis && s.apis.trim() !== "-"
+      );
+    }
+
+    function renderSummaryStats() {
+      const partnerObj = data[activePartner] || {};
+      const activeSteps = getActiveScreens(activePartner);
+      const totalFields = activeSteps.reduce((acc, s) => acc + (s.fields ? s.fields.length : 0), 0);
+      const linkedCount = (partnerObj.whimsicalUrl ? 1 : 0) + (partnerObj.screensDeckUrl ? 1 : 0);
+
+      document.getElementById("statPartnerName").textContent = activePartner;
+      document.getElementById("statStepCount").textContent = String(activeSteps.length);
+      document.getElementById("statFieldCount").textContent = String(totalFields);
+      document.getElementById("statVisualsStatus").textContent = `${linkedCount} / 2 Linked`;
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById("partnerTabs");
+      wrap.innerHTML = "";
+      Object.keys(data).forEach((partner) => {
+        const isActive = partner === activePartner;
+        const btn = document.createElement("button");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        btn.type = "button";
+        btn.className = isActive
+          ? "inline-flex items-center gap-sm px-md py-sm rounded bg-light-surface-container-lowest text-light-primary font-label text-label-md border border-light-outline-variant transition-colors duration-state-change ease-state-change cursor-pointer"
+          : "inline-flex items-center gap-sm px-md py-sm rounded bg-transparent text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change cursor-pointer";
+        btn.innerHTML = `
+          <span>${escapeHtml(partner)}</span>
+          <span class="px-sm py-xs rounded-full text-label-sm tabular-nums ${isActive ? "bg-primary-soft text-light-primary" : "bg-light-surface-container-high text-light-on-surface-variant"}">${getActiveScreens(partner).length}</span>
         `;
+        btn.onclick = () => {
+          activePartner = partner;
+          renderAll();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function normalizeEmbedUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      if (trimmed.includes("whimsical.com/")) {
+        if (trimmed.includes("/embed/")) return trimmed;
+        try {
+          const u = new URL(trimmed);
+          const parts = u.pathname.split("/").filter(Boolean);
+          const lastSegment = parts[parts.length - 1] || "";
+          const idMatch = lastSegment.match(/([A-Za-z0-9]{12,30})$/);
+          if (idMatch) {
+            return `https://whimsical.com/embed/${idMatch[1]}`;
+          }
+        } catch (e) {}
+        return trimmed.replace("whimsical.com/", "whimsical.com/embed/");
+      }
+      if (trimmed.includes("docs.google.com/presentation/d/")) {
+        if (trimmed.includes("/embed")) return trimmed;
+        const idMatch = trimmed.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+        if (idMatch) {
+          const presId = idMatch[1];
+          const slideMatch = trimmed.match(/slide=(id\.[a-zA-Z0-9_-]+)/);
+          const slideParam = slideMatch ? `&slide=${slideMatch[1]}` : "";
+          return `https://docs.google.com/presentation/d/${presId}/embed?start=false&loop=false&delayms=3000${slideParam}`;
+        }
+      }
+      if (trimmed.includes("figma.com/") && !trimmed.includes("figma.com/embed")) {
+        return `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(trimmed)}`;
+      }
+      return trimmed;
+    }
+
+    function isImageUrl(url) {
+      return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
+    }
+
+    function renderWhimsical() {
+      const partnerObj = data[activePartner];
+      const url = partnerObj.whimsicalUrl || "";
+      document.getElementById("whimsicalTitle").textContent = `${activePartner} — Whimsical Journey Flow`;
+      document.getElementById("whimsicalInput").value = url;
+      document.getElementById("whimsicalControls").style.display = (editMode || !url) ? "flex" : "none";
+      const container = document.getElementById("whimsicalContainer");
+      const openLink = document.getElementById("whimsicalOpenLink");
+      if (url) {
+        const embedUrl = normalizeEmbedUrl(url);
+        container.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allowfullscreen title="${escapeHtml(activePartner)} Whimsical Journey Flow"></iframe>`;
+        openLink.href = url;
+        openLink.style.display = "inline-flex";
+      } else {
+        container.innerHTML = `
+          <div class="text-center p-lg flex flex-col items-center gap-xs">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">account_tree</span>
+            <p class="text-body-md text-light-on-surface-variant">No Whimsical flow linked for <strong class="text-light-on-surface">${escapeHtml(activePartner)}</strong> yet.</p>
+            <p class="text-body-sm text-light-on-surface-variant">Paste a Whimsical link above and click Save Flow.</p>
+          </div>`;
+        openLink.style.display = "none";
+      }
+    }
+
+    function renderSlidesDeck() {
+      const partnerObj = data[activePartner];
+      const url = partnerObj.screensDeckUrl || "";
+      document.getElementById("slidesTitle").textContent = `${activePartner} — Journey UI Screens`;
+      document.getElementById("slidesInput").value = url;
+      document.getElementById("slidesControls").style.display = (editMode || !url) ? "flex" : "none";
+      const container = document.getElementById("slidesContainer");
+      const openLink = document.getElementById("slidesOpenLink");
+      if (url) {
+        const embedUrl = normalizeEmbedUrl(url);
+        container.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" allowfullscreen title="${escapeHtml(activePartner)} Journey UI Screens"></iframe>`;
+        openLink.href = url;
+        openLink.style.display = "inline-flex";
+      } else {
+        container.innerHTML = `
+          <div class="text-center p-lg flex flex-col items-center gap-xs">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">co_present</span>
+            <p class="text-body-md text-light-on-surface-variant">No Google Slides / Figma UI deck linked for <strong class="text-light-on-surface">${escapeHtml(activePartner)}</strong> yet.</p>
+            <p class="text-body-sm text-light-on-surface-variant">Paste your Google Slides link above and click Save Deck.</p>
+          </div>`;
+        openLink.style.display = "none";
+      }
+    }
+
+    function savePartnerUrl(fieldKey, inputId, label) {
+      const val = document.getElementById(inputId).value.trim();
+      data[activePartner][fieldKey] = val;
+      persist();
+      renderAll();
+      showToast(`Saved ${label} for ${activePartner}`);
+    }
+
+    function clearPartnerUrl(fieldKey, label) {
+      data[activePartner][fieldKey] = "";
+      persist();
+      renderAll();
+      showToast(`Cleared ${label} for ${activePartner}`);
+    }
+
+    function renderScreenPreview(screenUrl) {
+      if (!screenUrl) return "";
+      if (isImageUrl(screenUrl)) {
+        return `
+          <div class="flex flex-col gap-xs pt-sm">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Step UI Screen</span>
+            <div class="screen-preview rounded border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <img src="${escapeHtml(screenUrl)}" alt="UI Screen" loading="lazy" />
+            </div>
+          </div>`;
+      }
+      if (
+        screenUrl.includes("whimsical.com") ||
+        screenUrl.includes("figma.com") ||
+        screenUrl.includes("docs.google.com/presentation")
+      ) {
+        return `
+          <div class="flex flex-col gap-xs pt-sm">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Step UI Screen</span>
+            <div class="screen-preview rounded border border-light-outline-variant overflow-hidden bg-light-surface-container-low">
+              <iframe src="${escapeHtml(normalizeEmbedUrl(screenUrl))}" allowfullscreen title="Step UI Screen"></iframe>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="pt-xs">
+          <a href="${escapeHtml(screenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span>View Step Screen</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>`;
+    }
+
+    function renderScreens() {
+      const partnerObj = data[activePartner];
+      const allScreens = partnerObj.screens || [];
+      document.getElementById("screensTitle").textContent = `${activePartner} — Active Journey Steps & Required Fields`;
+      const container = document.getElementById("screensContainer");
+      container.innerHTML = "";
+      let visibleStepNumber = 0;
+
+      allScreens.forEach((screen, idx) => {
+        const isExcluded = !editMode && (!screen.apis || screen.apis.trim() === "-");
+        if (isExcluded) return;
+        visibleStepNumber++;
+
+        const card = document.createElement("article");
+        card.className = "bg-light-surface-container-low border border-light-outline-variant rounded-md p-md flex flex-col gap-md";
+
+        if (editMode) {
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-1 items-center gap-sm min-w-[240px]">
+                <span class="px-sm py-xs rounded-full bg-primary-soft text-light-primary font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
+                <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.name)}" placeholder="Screen Name" onchange="updateScreen(${idx}, 'name', this.value)" />
+              </div>
+              <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest text-light-error border border-light-error-container font-label text-label-md hover:bg-light-error-container transition-colors duration-state-change ease-state-change cursor-pointer" onclick="deleteScreen(${idx})">
+                <span>Remove Step</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Mapped APIs (setting to "-" hides this step from partner journey)</label>
+              <textarea class="w-full min-h-[64px] px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none" onchange="updateScreen(${idx}, 'apis', this.value)">${escapeHtml(screen.apis)}</textarea>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Optional Specific Slide / Screen URL (Google Slides slide link, Figma, or Image)</label>
+              <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.screenUrl || "")}" placeholder="https://docs.google.com/presentation/d/...#slide=id...." onchange="updateScreen(${idx}, 'screenUrl', this.value)" />
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
+              <div class="flex flex-wrap gap-xs">
+                ${(screen.fields || []).map((f, fIdx) => `
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">
+                    <span>${escapeHtml(f)}</span>
+                    <button type="button" onclick="removeField(${idx}, ${fIdx})" title="Remove" class="text-light-secondary hover:text-light-error font-label text-label-md leading-none cursor-pointer">×</button>
+                  </span>
+                `).join("")}
+              </div>
+              <div class="flex items-center gap-xs max-w-sm pt-xs">
+                <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none" id="newField-${idx}" placeholder="Add required field (e.g. PAN)" onkeydown="if(event.key==='Enter') addField(${idx})" />
+                <button type="button" class="px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer" onclick="addField(${idx})">Add</button>
+              </div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="px-sm py-xs rounded-full bg-primary-soft text-light-primary font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">${escapeHtml(screen.name)}</h3>
+              </div>
+              ${screen.screenUrl ? `
+                <a href="${escapeHtml(screen.screenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                  <span>Open Screen</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                </a>` : ""}
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Mapped APIs</span>
+              <div class="px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">${escapeHtml(screen.apis)}</div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
+              <div class="flex flex-wrap gap-xs">
+                ${(screen.fields && screen.fields.length)
+                  ? screen.fields.map((f) => `
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">${escapeHtml(f)}</span>
+                  `).join("")
+                  : `<span class="text-body-sm text-light-on-surface-variant">No fields specified</span>`
+                }
+              </div>
+            </div>
+
+            ${renderScreenPreview(screen.screenUrl)}
+          `;
+        }
+        container.appendChild(card);
+      });
+
+      if (visibleStepNumber === 0) {
+        container.innerHTML = `<div class="text-center p-lg text-body-md text-light-on-surface-variant">No active steps configured for <strong class="text-light-on-surface">${escapeHtml(activePartner)}</strong>. Click <strong>Add Journey Step</strong> to add one.</div>`;
+      }
+    }
+
+    function updateScreen(idx, key, value) {
+      data[activePartner].screens[idx][key] = value;
+      persist();
+      renderTabs();
+      renderSummaryStats();
+    }
+
+    function addField(idx) {
+      const input = document.getElementById(`newField-${idx}`);
+      const val = input.value.trim();
+      if (!val) return;
+      data[activePartner].screens[idx].fields.push(val);
+      persist();
+      renderScreens();
+      renderSummaryStats();
+    }
+
+    function removeField(idx, fIdx) {
+      data[activePartner].screens[idx].fields.splice(fIdx, 1);
+      persist();
+      renderScreens();
+      renderSummaryStats();
+    }
+
+    function addScreen() {
+      data[activePartner].screens.push({
+        name: "New Journey Step",
+        apis: "Partner API Name",
+        screenUrl: "",
+        fields: []
+      });
+      if (!editMode) toggleEditMode();
+      persist();
+      renderAll();
+      showToast("Added journey step");
+    }
+
+    function deleteScreen(idx) {
+      data[activePartner].screens.splice(idx, 1);
+      persist();
+      renderAll();
+      showToast("Removed step from partner journey");
+    }
+
+    function copyConfigJSON() {
+      navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => {
+        showToast("Copied JSON!");
+      });
+    }
+
+    function downloadUpdatedHTML() {
+      // Clone document and strip Tailwind's runtime-injected style tags & live iframes so the exported HTML stays clean for Git/Vercel
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll("head style:not(#base-styles)").forEach((el) => el.remove());
+      ["partnerTabs", "whimsicalContainer", "slidesContainer", "screensContainer"].forEach((id) => {
+        const el = clone.querySelector("#" + id);
+        if (el) el.innerHTML = "";
+      });
+      const wasEdit = editMode;
+      if (wasEdit) {
+        const editLabel = clone.querySelector("#toggleEditLabel");
+        if (editLabel) editLabel.textContent = "Edit Mode: OFF";
+        const delBtn = clone.querySelector("#deletePartnerBtn");
+        if (delBtn) delBtn.style.display = "none";
       }
 
-      container.appendChild(card);
-    });
-  }
+      const updatedJson = JSON.stringify(data, null, 2);
+      const nextVersionKey = `"screen_api_mapping_v${Date.now()}"`;
+      let serialized = clone.outerHTML.replace(
+        /\/\*__DATA_START__\*\/[\s\S]*?\/\*__DATA_END__\*\//,
+        `/*__DATA_START__*/${updatedJson}/*__DATA_END__*/`
+      );
+      serialized = serialized.replace(
+        /\/\*__STORAGE_START__\*\/[\s\S]*?\/\*__STORAGE_END__\*\//,
+        `/*__STORAGE_START__*/${nextVersionKey}/*__STORAGE_END__*/`
+      );
 
-  function updateScreen(idx, key, value) {
-    data[activePartner].screens[idx][key] = value;
-    persist();
-  }
+      const blob = new Blob(["<!DOCTYPE html>\n" + serialized], { type: "text/html" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast("Downloaded clean index.html ready for GitHub & Vercel!");
+    }
 
-  function addField(idx) {
-    const input = document.getElementById(`newField-${idx}`);
-    const val = input.value.trim();
-    if (!val) return;
-    data[activePartner].screens[idx].fields.push(val);
-    persist();
-    renderScreens();
-  }
+    function resetToDefault() {
+      if (!confirm("Reset local browser edits back to the default data in index.html?")) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      data = structuredClone(DEFAULT_DATA);
+      activePartner = "AXIS";
+      renderAll();
+      showToast("Reset to default");
+    }
 
-  function removeField(idx, fIdx) {
-    data[activePartner].screens[idx].fields.splice(fIdx, 1);
-    persist();
-    renderScreens();
-  }
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-  function addScreen() {
-    data[activePartner].screens.push({
-      name: "New Screen",
-      apis: "-",
-      fields: []
-    });
-    editMode = true;
-    const btn = document.getElementById("toggleEditBtn");
-    btn.textContent = "Edit Mode: ON";
-    btn.classList.add("btn-primary");
-    persist();
-    renderScreens();
-    showToast("Added new screen");
-  }
+    function renderAll() {
+      renderTabs();
+      renderSummaryStats();
+      renderWhimsical();
+      renderSlidesDeck();
+      renderScreens();
+    }
 
-  function deleteScreen(idx) {
-    data[activePartner].screens.splice(idx, 1);
-    persist();
-    renderScreens();
-    showToast("Deleted screen");
-  }
-
-  function copyConfigJSON() {
-    navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(() => {
-      showToast("Copied JSON! Paste into DEFAULT_DATA in index.html");
-    });
-  }
-
-  function resetToDefault() {
-    if (!confirm("Reset all local edits back to the default data in index.html?")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    data = structuredClone(DEFAULT_DATA);
     renderAll();
-    showToast("Reset to default");
-  }
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function renderAll() {
-    renderTabs();
-    renderWhimsical();
-    renderScreens();
-  }
-
-  renderAll();
-</script>
+  </script>
 </body>
 </html>
