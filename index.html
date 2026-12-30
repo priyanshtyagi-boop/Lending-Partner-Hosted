@@ -136,7 +136,7 @@
           </div>
           <div class="flex flex-col">
             <h1 class="font-headline text-headline-md text-light-on-surface">Screen to API Mapping</h1>
-            <p class="text-body-sm text-light-on-surface-variant">Partner-wise customer journeys, Whimsical flows, UI screen decks &amp; required fields</p>
+            <p class="text-body-sm text-light-on-surface-variant">Partner-wise Whimsical journey flows, end-to-end journey steps, UI screen decks &amp; required fields</p>
           </div>
         </div>
 
@@ -188,7 +188,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Active Partner</span>
-            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">FIBE</span>
+            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">ABFL</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
@@ -198,7 +198,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey Steps</span>
-            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">5</span>
+            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">11</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">linear_scale</span>
@@ -208,7 +208,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
-            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">15</span>
+            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">34</span>
           </div>
           <div class="w-9 h-9 rounded bg-secondary-soft text-light-secondary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
@@ -224,6 +224,15 @@
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">slideshow</span>
           </div>
         </article>
+      </section>
+
+      <!-- Visual Journey Stepper Ribbon -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">End-to-End Flow Sequence (Click a step to jump)</span>
+          <span id="flowRibbonSub" class="text-body-sm text-light-on-surface-variant"></span>
+        </div>
+        <div id="journeyFlowRibbon" class="flex items-center gap-xs overflow-x-auto pb-xs"></div>
       </section>
 
       <!-- 1. Whimsical Flow Section -->
@@ -296,13 +305,13 @@
           <div class="flex items-center gap-sm">
             <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">view_timeline</span>
             <div class="flex flex-col">
-              <h2 id="screensTitle" class="font-headline text-headline-sm text-light-on-surface">Active Journey Steps &amp; Required Fields</h2>
-              <p class="text-body-sm text-light-on-surface-variant">Only steps part of this partner's journey are listed (steps marked "-" are excluded).</p>
+              <h2 id="screensTitle" class="font-headline text-headline-sm text-light-on-surface">End-to-End Journey Steps &amp; API Mapping</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Complete journey steps per partner aligned with Whimsical flows, funnel stages &amp; mapped APIs.</p>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-sm">
-            <!-- Journey Type Filter (Visible when a partner has journey-specific steps like Open Market vs Pre-Approved) -->
+            <!-- Journey Type Filter -->
             <div id="journeyTypeToggleWrap" style="display:none;" class="inline-flex items-center p-xs rounded-md bg-light-surface-container border border-light-outline-variant">
               <button type="button" id="jModeOpenMarket" onclick="setJourneyMode('OPEN_MARKET')" class="px-md py-xs rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer">
                 Open Market Journey (incl. VKYC)
@@ -329,179 +338,392 @@
 
   <script id="appScript">
     // =========================================================================
-    // DEFAULT_DATA — Complete Screen to API Mapping across Partners
+    // DEFAULT_DATA — Complete End-to-End Journey Steps per Partner (Whimsical + Funnel + APIs)
     // =========================================================================
     const DEFAULT_DATA = /*__DATA_START__*/{
-  "FIBE": {
-    "whimsicalUrl": "https://whimsical.com/paisabazaar5/fibe-journey-new-2jPLRWoUPzs2Hn4fwT3tdC",
-    "screensDeckUrl": "https://docs.google.com/presentation/d/1R3CwCP8Pxz2uL5suf631-XkWSa_2qCG3U5ujFPAWj2s/edit?slide=id.p#slide=id.p",
-    "deckNote": "PB <> FIBE Onboarding Deck: Covers STP Offer Selection, NSTP Bank Statement Upload (for higher loan requests), 3-part KYC Verification, Penny Drop (3-attempt fallback), E-Mandate, App Download & Disbursal.",
+  "ABFL": {
+    "whimsicalUrl": "https://whimsical.com/paisabazaar5/abfl-pb-JguaEDsZGxwp23F9F1JZ6a",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.h6154fcf08944feeb_3_0#slide=id.h6154fcf08944feeb_3_0",
+    "deckNote": "Note: The VKYC Screen (Slide 12) and VKYC step in this journey are accessible ONLY for the Open Market Journey.",
     "screens": [
       {
-        "name": "ED Submit (Personal & Employment Details)",
-        "apis": "Dedupe API, BRE APIs - Profile Ingestion",
+        "name": "Lead Creation & Personal Details (PD)",
+        "stageTag": "LOAN_DETAIL → PERSONAL_DETAIL",
+        "ownerTag": "PB Platform",
+        "apis": "PB Lead Creation & Personal Details Capture (Privacy Policy, Bureau & Aadhaar-Linked Mobile Consent)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Captures PB Privacy Policy + OTP verification and ABFL bureau/Digilocker consent.",
         "fields": [
-          "Full Name",
+          "Mobile Number & OTP",
+          "Full Name (as per PAN)",
           "PAN",
-          "DOB",
-          "Mobile Number",
-          "Email",
+          "Date of Birth",
+          "Personal Email",
+          "Current Pincode",
+          "Household Income > ₹3L & Bureau Consent"
+        ]
+      },
+      {
+        "name": "Employment Details (ED Submit) & BRE Offer Generation",
+        "stageTag": "EMPLOYER_DETAIL → BRE_CALLBACK",
+        "ownerTag": "PB → ABFL API",
+        "apis": "Dedupe Check + Pincode Check + BRE APIs - Decision Engine + getcreditOffer Polling",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Checks active account dedupe & serviceable pincode, then polls getcreditOffer for BRE decision.",
+        "fields": [
           "Employment Type",
-          "Monthly Income"
+          "Employer / Company Name",
+          "Monthly Net Income",
+          "Official Email / Work Pincode"
         ]
       },
       {
-        "name": "Bank Statement / AA (NSTP Higher Loan Upgrade)",
-        "apis": "Bank Redirection API, Offer API for Offer",
+        "name": "Offer Selection & Digilocker KYC Redirection",
+        "stageTag": "APPROVED_OFFER → DIGILOCKER_INITIATED / DIGILOCKER_CALLBACK",
+        "ownerTag": "PB + Digilocker Redirection",
+        "apis": "Digilocker Redirection - createprofile + fetchprofile Polling (Fallback: OKYC_INITIATED)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Triggered when customer opts for a higher loan amount (NSTP flow via Bank Statement / Account Aggregator).",
+        "conditionNote": "Dynamic tenure calculated via Approved EMI; triggers Digilocker redirection on offer acceptance.",
         "fields": [
-          "Loan Amount & Tenure (STP)",
-          "Salary Bank Selection",
-          "Account Aggregator / Statement Upload Consent"
+          "Loan Amount Slider",
+          "Dynamic Tenure Selection (Approved EMI Based)",
+          "Offer Acceptance Consent",
+          "Digilocker Auth & OTP Consent"
         ]
       },
       {
-        "name": "Additional Details & KYC Redirection",
-        "apis": "Additional Page Submit - Update details, kycRedirection API, & for any drop use SSORedirection API",
+        "name": "Address Confirmation Page",
+        "stageTag": "ADDRESS_DETAIL / ADD_NEW_ADDRESS (LOCATION_MATCHED / MISMATCH)",
+        "ownerTag": "PB UI Screen",
+        "apis": "PB Address Capture & Pincode Serviceability Check (Synced in downstream unifiedkyc DKYC payload)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Includes KYC Verification (Selfie + Digilocker), Bank Details & Penny Drop (fallback after 3 failed attempts), and Auto-Debit E-Mandate on partner side.",
+        "conditionNote": "Confirms KYC-fetched address or captures new current residential address if different.",
         "fields": [
-          "Personal & Office Address",
-          "Live Selfie & Digilocker KYC",
-          "Bank Account & IFSC (Penny Drop)",
-          "Auto-Debit E-Mandate Setup"
+          "KYC Permanent Address Confirmation",
+          "Current Residential Address (if different)",
+          "Landmark & Pincode"
         ]
       },
       {
-        "name": "Review Plan & Agreement",
-        "apis": "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check",
+        "name": "Selfie Capture Page",
+        "stageTag": "SELFIE",
+        "ownerTag": "PB UI Screen",
+        "apis": "Selfie Liveliness & Capture on PB (Shared with ABFL in unifiedkyc DKYC payload)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Requires camera & location access permission for live facial capture.",
         "fields": [
-          "EMI Breakdown Review",
-          "Loan Agreement & Key Documents Consent",
-          "FIBE App Download Check"
+          "Camera & Location Permission",
+          "Live Customer Selfie"
         ]
       },
       {
-        "name": "Disbursal OTP",
-        "apis": "Loan Creation API",
+        "name": "Reference Details & DKYC Submission",
+        "stageTag": "REFERENCES → DKYC / DKYC_CALLBACK",
+        "ownerTag": "PB → ABFL API",
+        "apis": "DKYC to share all details captured (Address, Selfie, References) - unifiedkyc, unifiedkyc Polling",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Pushes consolidated KYC, Address, Selfie, and Reference details to ABFL via unifiedkyc.",
         "fields": [
-          "OTP Input"
+          "Reference 1 Full Name, Mobile & Relationship",
+          "Reference 2 Full Name, Mobile & Relationship",
+          "Reference Address / Pincode"
+        ]
+      },
+      {
+        "name": "Bank Details & Penny Drop",
+        "stageTag": "PENNY_DROP",
+        "ownerTag": "PB → ABFL API",
+        "apis": "Penny Drop - imps",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Verifies salary/disbursal bank account via IMPS ₹1 penny drop.",
+        "fields": [
+          "Bank Name",
+          "Account Holder Name",
+          "Bank Account Number",
+          "IFSC Code",
+          "Bank Details Acceptance Consent"
+        ]
+      },
+      {
+        "name": "Mandate Widget (e-Mandate / UPI)",
+        "stageTag": "INITIATE_MANDATE → MANDATE",
+        "ownerTag": "Mandate Modal / Widget",
+        "apis": "Mandate - createmandate, fetchmandate Polling",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Sets up auto-debit repayment mandate via eNACH (Netbanking/Debit Card) or UPI.",
+        "fields": [
+          "Mandate Mode (eNACH / Debit Card / UPI)",
+          "Bank Auth / NPCI Authentication"
+        ]
+      },
+      {
+        "name": "Review Plan, KFS & Loan Agreement E-Sign",
+        "stageTag": "REVIEW_PLAN → OTP_VERIFICATION → DIGITAL_SIGN",
+        "ownerTag": "PB → ABFL API",
+        "apis": "generatekfs, sanctionletter, createloanagreement / loanagreement",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Displays KFS PDF, APR, processing fee, stamp duty & sanction letter; captures agreement OTP & digital sign.",
+        "fields": [
+          "Key Fact Statement (KFS) Review",
+          "Sanction Letter & Loan Agreement T&C Consent",
+          "Agreement OTP Verification"
+        ]
+      },
+      {
+        "name": "Video KYC (VKYC Redirection & Status Polling)",
+        "stageTag": "VKYC (UNIFIEDKYC LINK)",
+        "ownerTag": "ABFL VKYC Redirection",
+        "apis": "Use VKYC Link from unifiedkyc, check status via unifiedkyc Polling",
+        "screenUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.h6154fcf08944feeb_3_0#slide=id.h6154fcf08944feeb_3_0",
+        "journeyScope": "OPEN_MARKET_ONLY",
+        "conditionNote": "Accessible ONLY for Open Market Journey (Skipped for Pre-Approved / non-Open Market flows).",
+        "fields": [
+          "Original Physical PAN Card",
+          "Camera, Microphone & Location Access",
+          "Live Agent Video Verification"
+        ]
+      },
+      {
+        "name": "Disbursal OTP & Loan Disbursement",
+        "stageTag": "LOAN_CREATION → LOAN_DISBURSEMENT → LOAN_APPLICATION_CREATED",
+        "ownerTag": "PB → ABFL API",
+        "apis": "Loan Disbursement API (loanDisbursement + loanDisbursementStatus Polling)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Triggers final loan creation and disbursement after OTP verification; returns LAN & Disbursal confirmation.",
+        "fields": [
+          "Disbursal OTP Input",
+          "Final Disbursal Confirmation"
         ]
       }
     ]
   },
-  "ABFL": {
-    "whimsicalUrl": "https://whimsical.com/paisabazaar5/abfl-pb-JguaEDsZGxwp23F9F1JZ6a",
-    "screensDeckUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.h6154fcf08944feeb_3_0#slide=id.h6154fcf08944feeb_3_0",
-    "deckNote": "Note: The VKYC Screen (Slide 12) and VKYC step in this deck are applicable ONLY for the Open Market Journey.",
+  "FIBE": {
+    "whimsicalUrl": "https://whimsical.com/paisabazaar5/fibe-journey-new-2jPLRWoUPzs2Hn4fwT3tdC",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1R3CwCP8Pxz2uL5suf631-XkWSa_2qCG3U5ujFPAWj2s/edit?slide=id.p#slide=id.p",
+    "deckNote": "PB <> FIBE Onboarding Flow: Covers PB Profile & BRE Ingestion, STP Offer vs NSTP Bank Statement / AA Upgrade, Partner Redirection (KYC, Penny Drop 3-retry fallback, E-Mandate), PB Review Plan & Disbursal.",
     "screens": [
       {
-        "name": "ED Submit",
-        "apis": "BRE APIs - Decision Engine + getcreditOffer Polling",
+        "name": "Personal & Employment Details (ED Submit)",
+        "stageTag": "PERSONAL_INFO → EMPLOYEMENT_DETAIL → DEDUPE",
+        "ownerTag": "PB → FIBE API",
+        "apis": "Dedupe API, BRE APIs - Profile Ingestion",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Runs FIBE Dedupe check and ingests customer profile into BRE to return tentative STP offer or NSTP requirement.",
         "fields": [
-          "Full Name",
-          "PAN",
-          "DOB",
-          "Mobile Number",
-          "Email",
-          "Employment Type",
-          "Monthly Income"
+          "Full Name & PAN",
+          "DOB, Mobile Number & Email",
+          "Employment Type & Employer Name",
+          "Monthly Salary / Net Income",
+          "Household Income > ₹3L & EarlySalary Bureau Consent"
         ]
       },
       {
-        "name": "Offer Selection",
-        "apis": "Digilocker Redirection - createprofile + fetchprofile Polling",
+        "name": "STP Offer Selection / Want Higher Loan Amount",
+        "stageTag": "BRE_SUCCESS / OFFER_DETAILS",
+        "ownerTag": "PB / FIBE Offer Screen",
+        "apis": "Offer API for Offer (SSORedirection API used for resume on drop-off)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Customer can proceed directly with approved STP limit or opt for 'Want a higher loan amount' (routes to NSTP Bank Statement / AA).",
         "fields": [
-          "Loan Amount",
-          "Dynamic Tenure Selection",
-          "Digilocker KYC Consent"
+          "Approved Loan Amount Selection",
+          "Tenure Selection",
+          "Proceed with Offer (STP) vs Higher Loan Upgrade (NSTP)"
         ]
       },
       {
-        "name": "Reference Page",
-        "apis": "DKYC to share all details captured - unifiedkyc, unifiedkyc Polling",
+        "name": "Bank Statement / Account Aggregator (NSTP Flow)",
+        "stageTag": "BANK_REDIRECT → NEED_BANK_STATEMENT",
+        "ownerTag": "AA / Bank Redirection",
+        "apis": "Bank Redirection API, Offer API for Re-computed Offer",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Conditional step triggered when NSTP is required by BRE or customer requests a higher loan amount.",
         "fields": [
-          "Reference 1 Name & Mobile",
-          "Reference 2 Name & Mobile",
-          "Relationship"
+          "Salary Bank Selection",
+          "Account Aggregator OTP / PDF Bank Statement Upload"
         ]
       },
       {
-        "name": "Bank Details Page",
-        "apis": "Penny Drop - imps",
+        "name": "Additional Details Page (Profile Completion)",
+        "stageTag": "ADDITIONAL_DETAILS",
+        "ownerTag": "PB → FIBE API",
+        "apis": "Additional Page Submit - Update details, kycRedirection API (Drop recovery: SSORedirection API)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Captures personal/office address and additional profile attributes before initiating KYC redirection.",
+        "fields": [
+          "Father / Mother Name & Marital Status",
+          "Current Residential Address (Search / Pin)",
+          "Office / Work Address"
+        ]
+      },
+      {
+        "name": "KYC Verification (Selfie + Digilocker / Aadhaar)",
+        "stageTag": "KYC_PENDING → KYC_SUCCESS (APPROVED)",
+        "ownerTag": "FIBE KYC Redirection",
+        "apis": "kycRedirection API (Drop recovery via SSORedirection API)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "3-step KYC on partner flow: Live Selfie capture followed by Digilocker / Aadhaar XML verification.",
+        "fields": [
+          "Camera Access & Live Selfie",
+          "Digilocker Aadhaar Authentication & OTP",
+          "Digilocker Security PIN"
+        ]
+      },
+      {
+        "name": "Bank Details, Penny Drop & Auto-Debit E-Mandate",
+        "stageTag": "BANK_VERIFICATION → E_MANDATE",
+        "ownerTag": "FIBE Web Redirection",
+        "apis": "Handled within FIBE Redirection Session (SSORedirection API on resume)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Verifies bank account via Penny Drop (manual fallback triggered after 3 failed attempts) followed by eNACH / UPI Auto-Debit setup.",
+        "fields": [
+          "Salary Bank Account Number & IFSC",
+          "Penny Drop Verification (3-Attempt Fallback)",
+          "Auto-Debit Mandate (eNACH / UPI)"
+        ]
+      },
+      {
+        "name": "Review Plan, Agreement & Pre-Disbursal Check",
+        "stageTag": "READY_TO_DISBURSE",
+        "ownerTag": "PB → FIBE API",
+        "apis": "On Review Plan opening - EMI Calculator, Document URL, Pre Disbursal Check",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Computes final EMI, Processing Fee + 18% GST & Stamp Duty grid; fetches KFS/Agreement Document URL and validates Pre-Disbursal Check.",
+        "fields": [
+          "EMI, PF & Stamp Duty Breakdown Review",
+          "KFS & Loan Agreement Consent",
+          "FIBE App Download / Pre-Disbursal Check"
+        ]
+      },
+      {
+        "name": "Disbursal OTP & Loan Creation",
+        "stageTag": "LOAN_TAKEN",
+        "ownerTag": "PB → FIBE API",
+        "apis": "Loan Creation API",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Finalizes loan creation and triggers disbursal to verified bank account.",
+        "fields": [
+          "Disbursal OTP Input"
+        ]
+      }
+    ]
+  },
+  "SMFG": {
+    "whimsicalUrl": "",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1RX5BQnxbp1-M7-WA1A__LDoygRVRm_98mSGly-5uhA0/edit?slide=id.g3aa185a99e7_0_4#slide=id.g3aa185a99e7_0_4",
+    "deckNote": "SMFG End-to-End Journey: Covers PAN/PD/ED, Soft Offer BRE Polling, Plan Selection, Digilocker + Selfie Redirection, Address & References, Consolidated App Push (Penny Drop/Hunter/BRE checks), and E-Mandate/E-Sign.",
+    "screens": [
+      {
+        "name": "Lead, PAN Verification & Personal Details (PD)",
+        "stageTag": "LOAN_DETAIL → PAN_DETAILS → PERSONAL_DETAIL",
+        "ownerTag": "PB → SMFG API",
+        "apis": "ACCESS_TOKEN, PAN_DETAILS Verification",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Validates PAN and captures customer personal details along with SMFG bureau, CERSAI/Digilocker & non-PEP declaration.",
+        "fields": [
+          "Mobile Number & OTP",
+          "PAN Number (PAN Verification)",
+          "Full Name, DOB & Gender",
+          "Current Pincode & SMFG Bureau/KYC Consent"
+        ]
+      },
+      {
+        "name": "Employment Details (ED Submit) & Soft Offer BRE",
+        "stageTag": "EMPLOYER_DETAIL → SOFT_OFFER / SOFT_OFFER_CALLBACK",
+        "ownerTag": "PB → SMFG API",
+        "apis": "BRE APIs - SoftOffer (SOFT_OFFER), Status Polling (STATUS)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Submits employment & income details to generate SMFG Soft Offer via async status polling.",
+        "fields": [
+          "Employment Type & Industry Confirmation",
+          "Employer Name & Work Email",
+          "Monthly Net Income"
+        ]
+      },
+      {
+        "name": "Offer Selection & Digilocker + Selfie Redirection",
+        "stageTag": "OFFER_SELECTED → INITIATE_KYC → FETCH_KYC",
+        "ownerTag": "PB + SMFG eKYC Redirection",
+        "apis": "Digilocker and Selfie Redirection - initiateekyc (INITIATE_KYC), fetchekyc (FETCH_KYC / KYC_STATUS) for Polling",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Customer selects loan amount & tenure, then completes Live Selfie liveliness and Digilocker eKYC via redirection.",
+        "fields": [
+          "Loan Amount & Tenure Plan Selection",
+          "Live Selfie Capture (Liveliness Check)",
+          "Digilocker Aadhaar Consent & OTP"
+        ]
+      },
+      {
+        "name": "Address Confirmation & Reference Details",
+        "stageTag": "ADDRESS_DETAIL / ADD_NEW_ADDRESS → REFERENCES",
+        "ownerTag": "PB UI Screens",
+        "apis": "Captured on PB UI (DIGILOCKER_ADDRESS / CURRENT_ADDRESS + REFERENCES) & pushed in APP_PUSH",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Validates KYC-fetched address / pincode serviceability and collects two personal/family references.",
+        "fields": [
+          "KYC Address Confirmation / New Current Address",
+          "Pincode Check",
+          "Reference 1 & Reference 2 Name, Mobile & Relation"
+        ]
+      },
+      {
+        "name": "Bank Details & Consolidated App Push",
+        "stageTag": "APP_PUSH → APP_PUSH_CALLBACK",
+        "ownerTag": "PB → SMFG API",
+        "apis": "App Push API (APP_PUSH + PENNY_DROP + STATUS Polling — shares Reference, Address & Bank Details)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Pushes all captured Reference and Bank details to SMFG; runs Penny Drop, Dual Aadhaar, KYC DOB, Hunter FCU & STP/NSTP checks.",
         "fields": [
           "Account Holder Name",
-          "Account Number",
+          "Bank Account Number",
           "IFSC Code"
         ]
       },
       {
-        "name": "Mandate Widget",
-        "apis": "Mandate - createmandate, fetchmandate Polling",
+        "name": "Mandate & E-Sign Widget",
+        "stageTag": "INITIATE_MANDATE → MANDATE_STATUS → MANDATE_COMPLETED",
+        "ownerTag": "SMFG Mandate / E-Sign",
+        "apis": "Mandate - initiateMandate (INITIATE_MANDATE), FetchMandate (MANDATE_STATUS) for Polling",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Completes e-Mandate and agreement E-Sign (includes Device Intelligence check).",
         "fields": [
-          "Mandate Mode (eNACH / UPI)",
-          "Bank Authentication"
+          "e-Mandate Mode (Netbanking / Debit Card / UPI)",
+          "Loan Agreement E-Sign OTP"
         ]
       },
       {
-        "name": "Review Plan",
-        "apis": "generatekfs, sanctionletter, loanagreement",
+        "name": "Disbursement Status & Thank You Screen",
+        "stageTag": "THANK_YOU_SCREEN / DISBURSAL",
+        "ownerTag": "PB / SMFG Confirmation",
+        "apis": "STATUS Polling (DISBURSAL / UTR Confirmation)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Displays SMFG Thank You / Onboarding Confirmation once mandate & e-sign succeed.",
         "fields": [
-          "KFS Consent",
-          "Sanction Letter Consent",
-          "Loan Agreement Consent"
-        ]
-      },
-      {
-        "name": "VKYC",
-        "apis": "Use Link from unifiedkyc, check status via unifiedkyc Polling",
-        "screenUrl": "https://docs.google.com/presentation/d/1Vc-gIhMQPbH08jN-fLgoZIgkrJ3ck_V_ysbHl5D3_k4/edit?slide=id.h6154fcf08944feeb_3_0#slide=id.h6154fcf08944feeb_3_0",
-        "journeyScope": "OPEN_MARKET_ONLY",
-        "conditionNote": "Accessible ONLY for Open Market Journey (Not triggered for Pre-Approved / non-Open Market flows).",
-        "fields": [
-          "Original PAN",
-          "KYC Identity Verification",
-          "Camera & Mic Permission"
-        ]
-      },
-      {
-        "name": "Disbursal OTP",
-        "apis": "Loan Disbursement API",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "OTP Input"
+          "Application Reference / LAN Summary"
         ]
       }
     ]
@@ -509,102 +731,84 @@
   "AXIS": {
     "whimsicalUrl": "https://whimsical.com/paisabazaar5/axis-journey-new-SYVBTxWe1dww1ebMXihf1S",
     "screensDeckUrl": "https://docs.google.com/presentation/d/1F9RRkygP3q_WjK9VDTeUjxr0xKVGT7G1bJ39t1V1qIc/edit?slide=id.h56fbfa641a51dfaf_0_3#slide=id.h56fbfa641a51dfaf_0_3",
-    "deckNote": "",
+    "deckNote": "Axis New Flow (Axis Navigator): PB captures PD, ED & Offer Selection → Axis Navigator handles Loan/Tenure edits, KFS, UPI/E-Mandate, and branched KYC: NTB/ETB (eKYC -> vKYC) vs ETB (BANK_KYC_BY_OTP).",
     "screens": [
       {
-        "name": "ED Submit (PD, ED & Quotes Selection)",
-        "apis": "Dedupe & Application Creation - APP INIT, CDD , BRE APIs - Initial Offer",
+        "name": "PD, ED Submit & Initial Offer Generation",
+        "stageTag": "APP_INIT → CDD → BRE_INITIAL_OFFER",
+        "ownerTag": "PB → Axis API",
+        "apis": "Dedupe & Application Creation - APP INIT, CDD, BRE APIs - Initial Offer",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Captures Personal & Employment Details on PB, runs Axis Dedupe (ETB/NTB identification), APP INIT, CDD & BRE Initial Offer.",
         "fields": [
-          "Full Name",
-          "PAN",
-          "DOB",
-          "Mobile Number",
-          "Email",
-          "Employment Type",
-          "Monthly Income"
+          "Full Name, PAN & DOB",
+          "Mobile Number & Email",
+          "Employment Type & Employer Name",
+          "Monthly Net Income & Current Address Pincode"
         ]
       },
       {
-        "name": "Review Plan & Axis Navigator",
+        "name": "Offer Page, Review Plan & Axis Navigator Init",
+        "stageTag": "OFFER_PAGE → REVIEW_PLAN → NAVIGATOR_INIT",
+        "ownerTag": "PB → Axis Navigator",
         "apis": "Navigator Init",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Customer selects Loan Amount & Tenure on PB Review Plan and transitions into Axis Navigator (where amount/tenure can also be modified).",
         "fields": [
-          "Loan Amount & Tenure Selection",
-          "KFS Consent",
-          "UPI / E-Mandate",
-          "NTB/ETB KYC (eKYC / vKYC / BANK_KYC_BY_OTP)"
-        ]
-      }
-    ]
-  },
-  "SMFG": {
-    "whimsicalUrl": "",
-    "screensDeckUrl": "",
-    "deckNote": "",
-    "screens": [
-      {
-        "name": "ED Submit",
-        "apis": "BRE APIs - SoftOffer, Status Polling",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "",
-        "fields": [
-          "Full Name",
-          "PAN",
-          "DOB",
-          "Mobile Number",
-          "Email",
-          "Monthly Income"
+          "Loan Amount Selection",
+          "Tenure Selection",
+          "Proceed to Axis Navigator Consent"
         ]
       },
       {
-        "name": "Offer Selection",
-        "apis": "Digilocker and Selfie Redirection - initiateekyc, fetchekyc for Polling",
+        "name": "Axis Navigator: KFS & Repayment Mandate (UPI / E-Mandate)",
+        "stageTag": "AXIS_NAVIGATOR → KFS → MANDATE",
+        "ownerTag": "Axis Navigator Webview",
+        "apis": "Axis Navigator Session (Callback / Status Sync to PB)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Customer reviews Key Fact Statement (KFS) and sets up UPI Mandate or E-Mandate (includes Mandate Retry screen if rejected).",
         "fields": [
-          "Loan Amount",
-          "Tenure",
-          "Digilocker Consent",
-          "Live Selfie"
+          "Loan Amount / Tenure Adjustment (Optional)",
+          "KFS Acceptance",
+          "UPI Mandate / E-Mandate Auth (with Retry on Reject)"
         ]
       },
       {
-        "name": "Bank Details Page",
-        "apis": "App Push API all details of Reference and Bank Details to be shared in this",
+        "name": "Axis Navigator: KYC Verification (NTB/ETB eKYC+vKYC vs ETB OTP)",
+        "stageTag": "EKYC → VKYC  |  BANK_KYC_BY_OTP",
+        "ownerTag": "Axis Navigator Webview",
+        "apis": "Axis Navigator KYC Module (NTB/ETB eKYC+vKYC OR ETB BANK_KYC_BY_OTP)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Branched KYC inside Axis Navigator: Path A (NTB / eligible ETB) runs Aadhaar eKYC followed by Video KYC (vKYC); Path B (ETB) completes instant BANK_KYC_BY_OTP.",
         "fields": [
-          "Reference Name & Mobile",
-          "Account Number",
-          "IFSC Code"
+          "Path A (NTB/ETB): Aadhaar eKYC + Agent vKYC",
+          "Path B (ETB Only): Registered Mobile BANK_KYC_BY_OTP"
         ]
       },
       {
-        "name": "Mandate Widget",
-        "apis": "Mandate - initiateMandate, FetchMandate for Polling",
+        "name": "Disbursal & Onboarding Status Screen",
+        "stageTag": "ONBOARDING_SUCCESS / ONBOARDING_INPROGRESS",
+        "ownerTag": "Axis → PB Callback",
+        "apis": "Axis Navigator Final Callback / Status Polling",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "",
+        "conditionNote": "Displays Congratulations screen: ONBOARDING_SUCCESS when disbursed immediately, or ONBOARDING_INPROGRESS if queued with Axis Auditor.",
         "fields": [
-          "Mandate Mode",
-          "Bank Auth"
+          "Disbursal Confirmation (ONBOARDING_SUCCESS)",
+          "Auditor Review Status (ONBOARDING_INPROGRESS)"
         ]
       }
     ]
   }
 }/*__DATA_END__*/;
 
-    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v6"/*__STORAGE_END__*/;
+    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v7"/*__STORAGE_END__*/;
     let data = loadData();
-    let activePartner = "FIBE";
+    let activePartner = "ABFL";
     if (!data[activePartner]) activePartner = Object.keys(data)[0];
     let editMode = false;
     let journeyMode = "OPEN_MARKET";
@@ -694,7 +898,16 @@
         screensDeckUrl: "",
         deckNote: "",
         screens: [
-          { name: "ED Submit", apis: "Partner Eligibility / BRE API", screenUrl: "", journeyScope: "ALL", conditionNote: "", fields: ["PAN", "Mobile Number"] }
+          {
+            name: "ED Submit",
+            stageTag: "EMPLOYER_DETAIL",
+            ownerTag: "PB → Partner API",
+            apis: "Partner Eligibility / BRE API",
+            screenUrl: "",
+            journeyScope: "ALL",
+            conditionNote: "",
+            fields: ["PAN", "Mobile Number"]
+          }
         ]
       };
       activePartner = clean;
@@ -737,10 +950,41 @@
       document.getElementById("statVisualsStatus").textContent = `${linkedCount} / 2 Linked`;
     }
 
+    function renderFlowRibbon() {
+      const ribbon = document.getElementById("journeyFlowRibbon");
+      const sub = document.getElementById("flowRibbonSub");
+      const steps = getActiveScreens(activePartner, true);
+      sub.textContent = `${steps.length} active stages`;
+      ribbon.innerHTML = "";
+
+      steps.forEach((step, i) => {
+        const isOM = step.journeyScope === "OPEN_MARKET_ONLY";
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = isOM
+          ? "inline-flex items-center gap-xs px-sm py-xs rounded bg-amber-soft text-amber-text border border-amber-border font-label text-label-sm whitespace-nowrap hover:opacity-90 cursor-pointer shrink-0"
+          : "inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm whitespace-nowrap hover:bg-primary-soft hover:text-light-primary cursor-pointer shrink-0";
+        pill.innerHTML = `<span class="px-xs rounded-full ${isOM ? "bg-amber-border text-amber-text" : "bg-primary-soft text-light-primary"}">${i + 1}</span><span>${escapeHtml(step.name)}</span>`;
+        pill.onclick = () => {
+          const target = document.getElementById(`step-card-${i + 1}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+        ribbon.appendChild(pill);
+
+        if (i < steps.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "material-symbols-outlined text-body-md text-light-outline shrink-0";
+          arrow.textContent = "arrow_forward";
+          ribbon.appendChild(arrow);
+        }
+      });
+    }
+
     function renderTabs() {
       const wrap = document.getElementById("partnerTabs");
       wrap.innerHTML = "";
-      ["ABFL", "FIBE", "SMFG", "AXIS", ...Object.keys(data).filter((k) => !["ABFL", "FIBE", "SMFG", "AXIS"].includes(k))].forEach((partner) => {
+      const order = ["ABFL", "FIBE", "SMFG", "AXIS", ...Object.keys(data).filter((k) => !["ABFL", "FIBE", "SMFG", "AXIS"].includes(k))];
+      order.forEach((partner) => {
         if (!data[partner]) return;
         const isActive = partner === activePartner;
         const btn = document.createElement("button");
@@ -932,7 +1176,7 @@
       renderJourneyToggle();
       const partnerObj = data[activePartner];
       const allScreens = partnerObj.screens || [];
-      document.getElementById("screensTitle").textContent = `${activePartner} — Active Journey Steps & Required Fields`;
+      document.getElementById("screensTitle").textContent = `${activePartner} — End-to-End Journey Steps & API Mapping`;
       const container = document.getElementById("screensContainer");
       container.innerHTML = "";
       let visibleStepNumber = 0;
@@ -946,6 +1190,7 @@
         const isOpenMarketOnly = screen.journeyScope === "OPEN_MARKET_ONLY";
 
         const card = document.createElement("article");
+        card.id = `step-card-${visibleStepNumber}`;
         card.className = isOpenMarketOnly
           ? "bg-light-surface-container-low border-2 border-amber-border rounded-md p-md flex flex-col gap-md"
           : "bg-light-surface-container-low border border-light-outline-variant rounded-md p-md flex flex-col gap-md";
@@ -955,22 +1200,35 @@
             <div class="flex flex-wrap items-center justify-between gap-sm">
               <div class="flex flex-1 items-center gap-sm min-w-[240px]">
                 <span class="px-sm py-xs rounded-full bg-primary-soft text-light-primary font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
-                <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.name)}" placeholder="Screen Name" onchange="updateScreen(${idx}, 'name', this.value)" />
+                <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.name)}" placeholder="Step / Screen Name" onchange="updateScreen(${idx}, 'name', this.value)" />
               </div>
-              <div class="flex items-center gap-sm">
+              <div class="flex flex-wrap items-center gap-xs">
+                <button type="button" title="Move Up" class="px-sm py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer" onclick="moveScreen(${idx}, -1)">↑</button>
+                <button type="button" title="Move Down" class="px-sm py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer" onclick="moveScreen(${idx}, 1)">↓</button>
                 <select onchange="updateScreen(${idx}, 'journeyScope', this.value)" class="px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
                   <option value="ALL" ${screen.journeyScope !== "OPEN_MARKET_ONLY" ? "selected" : ""}>All Journeys</option>
                   <option value="OPEN_MARKET_ONLY" ${screen.journeyScope === "OPEN_MARKET_ONLY" ? "selected" : ""}>Open Market Journey Only</option>
                 </select>
                 <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest text-light-error border border-light-error-container font-label text-label-md hover:bg-light-error-container transition-colors duration-state-change ease-state-change cursor-pointer" onclick="deleteScreen(${idx})">
-                  <span>Remove Step</span>
+                  <span>Remove</span>
                 </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Funnel Stage / State Tag</label>
+                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.stageTag || "")}" placeholder="e.g. EMPLOYER_DETAIL → BRE_CALLBACK" onchange="updateScreen(${idx}, 'stageTag', this.value)" />
+              </div>
+              <div class="flex flex-col gap-xs">
+                <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Screen Ownership / Surface</label>
+                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.ownerTag || "")}" placeholder="e.g. PB → Partner API / Partner Webview" onchange="updateScreen(${idx}, 'ownerTag', this.value)" />
               </div>
             </div>
 
             <div class="flex flex-col gap-xs">
               <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Mapped APIs (setting to "-" hides this step from partner journey)</label>
-              <textarea class="w-full min-h-[64px] px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none" onchange="updateScreen(${idx}, 'apis', this.value)">${escapeHtml(screen.apis)}</textarea>
+              <textarea class="w-full min-h-[60px] px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none" onchange="updateScreen(${idx}, 'apis', this.value)">${escapeHtml(screen.apis)}</textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
@@ -979,8 +1237,8 @@
                 <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.screenUrl || "")}" placeholder="https://docs.google.com/presentation/d/...#slide=id...." onchange="updateScreen(${idx}, 'screenUrl', this.value)" />
               </div>
               <div class="flex flex-col gap-xs">
-                <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey Access / Eligibility Note</label>
-                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.conditionNote || "")}" placeholder="e.g. Accessible only for Open Market Journey" onchange="updateScreen(${idx}, 'conditionNote', this.value)" />
+                <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Flow Logic / Branching Note</label>
+                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.conditionNote || "")}" placeholder="e.g. Triggered on NSTP or Open Market only" onchange="updateScreen(${idx}, 'conditionNote', this.value)" />
               </div>
             </div>
 
@@ -1007,6 +1265,9 @@
               <div class="flex flex-wrap items-center gap-sm">
                 <span class="px-sm py-xs rounded-full bg-primary-soft text-light-primary font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
                 <h3 class="font-headline text-headline-sm text-light-on-surface">${escapeHtml(screen.name)}</h3>
+                ${screen.ownerTag ? `
+                  <span class="px-sm py-xs rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">${escapeHtml(screen.ownerTag)}</span>
+                ` : ""}
                 ${isOpenMarketOnly ? `
                   <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-soft text-amber-text border border-amber-border font-label text-label-sm">
                     <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock_open</span>
@@ -1014,27 +1275,32 @@
                   </span>
                 ` : ""}
               </div>
-              ${screen.screenUrl ? `
-                <a href="${escapeHtml(screen.screenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-                  <span>Open ${isOpenMarketOnly ? "Open Market " : ""}Screen</span>
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
-                </a>` : ""}
+              <div class="flex items-center gap-xs">
+                ${screen.stageTag ? `
+                  <span class="px-sm py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-body-sm text-light-on-surface-variant">${escapeHtml(screen.stageTag)}</span>
+                ` : ""}
+                ${screen.screenUrl ? `
+                  <a href="${escapeHtml(screen.screenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span>Open ${isOpenMarketOnly ? "Open Market " : ""}Screen</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+                  </a>` : ""}
+              </div>
             </div>
 
             ${screen.conditionNote ? `
-              <div class="px-md py-xs rounded bg-amber-soft border border-amber-border text-amber-text text-body-sm flex items-center gap-xs">
-                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">policy</span>
+              <div class="px-md py-xs rounded ${isOpenMarketOnly ? "bg-amber-soft border border-amber-border text-amber-text" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant"} text-body-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">${isOpenMarketOnly ? "policy" : "alt_route"}</span>
                 <span>${escapeHtml(screen.conditionNote)}</span>
               </div>
             ` : ""}
 
             <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Mapped APIs</span>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Mapped APIs &amp; Integration Action</span>
               <div class="px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">${escapeHtml(screen.apis)}</div>
             </div>
 
             <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields &amp; Consents</span>
               <div class="flex flex-wrap gap-xs">
                 ${(screen.fields && screen.fields.length)
                   ? screen.fields.map((f) => `
@@ -1054,6 +1320,17 @@
       if (visibleStepNumber === 0) {
         container.innerHTML = `<div class="text-center p-lg text-body-md text-light-on-surface-variant">No active steps configured for <strong class="text-light-on-surface">${escapeHtml(activePartner)}</strong>. Click <strong>Add Journey Step</strong> to add one.</div>`;
       }
+    }
+
+    function moveScreen(idx, dir) {
+      const arr = data[activePartner].screens;
+      const target = idx + dir;
+      if (target < 0 || target >= arr.length) return;
+      const temp = arr[idx];
+      arr[idx] = arr[target];
+      arr[target] = temp;
+      persist();
+      renderAll();
     }
 
     function updateScreen(idx, key, value) {
@@ -1085,6 +1362,8 @@
     function addScreen() {
       data[activePartner].screens.push({
         name: "New Journey Step",
+        stageTag: "STAGE_NAME",
+        ownerTag: "PB → Partner API",
         apis: "Partner API Name",
         screenUrl: "",
         journeyScope: "ALL",
@@ -1113,7 +1392,7 @@
     function downloadUpdatedHTML() {
       const clone = document.documentElement.cloneNode(true);
       clone.querySelectorAll("head style:not(#base-styles)").forEach((el) => el.remove());
-      ["partnerTabs", "whimsicalContainer", "slidesContainer", "screensContainer"].forEach((id) => {
+      ["partnerTabs", "journeyFlowRibbon", "whimsicalContainer", "slidesContainer", "screensContainer"].forEach((id) => {
         const el = clone.querySelector("#" + id);
         if (el) el.innerHTML = "";
       });
@@ -1150,7 +1429,7 @@
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
       data = structuredClone(DEFAULT_DATA);
-      activePartner = "FIBE";
+      activePartner = "ABFL";
       journeyMode = "OPEN_MARKET";
       renderAll();
       showToast("Reset to default");
@@ -1167,6 +1446,7 @@
     function renderAll() {
       renderTabs();
       renderSummaryStats();
+      renderFlowRibbon();
       renderWhimsical();
       renderSlidesDeck();
       renderScreens();
