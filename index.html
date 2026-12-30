@@ -18,6 +18,12 @@
             'amber-soft': '#FEF3C7',
             'amber-text': '#92400E',
             'amber-border': '#FDE68A',
+            'indigo-soft': '#EEF2FF',
+            'indigo-text': '#3730A3',
+            'indigo-border': '#C7D2FE',
+            'teal-soft': '#CCFBF1',
+            'teal-text': '#115E59',
+            'teal-border': '#99F6E4',
             'light-primary': '#005C55',
             'light-on-primary': '#FFFFFF',
             'light-primary-container': '#0F766E',
@@ -188,7 +194,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Active Partner</span>
-            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">ABFL</span>
+            <span id="statPartnerName" class="font-headline text-headline-md text-light-on-surface">SMFG</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
@@ -198,7 +204,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Journey Steps</span>
-            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">11</span>
+            <span id="statStepCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">9</span>
           </div>
           <div class="w-9 h-9 rounded bg-primary-soft text-light-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">linear_scale</span>
@@ -208,7 +214,7 @@
         <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-md flex items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
-            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">34</span>
+            <span id="statFieldCount" class="font-headline text-headline-md text-light-on-surface tabular-nums">28</span>
           </div>
           <div class="w-9 h-9 rounded bg-secondary-soft text-light-secondary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
@@ -311,7 +317,20 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-sm">
-            <!-- Journey Type Filter -->
+            <!-- Employment Segment Switcher (Visible when a partner has Salaried vs Self Employed variations like SMFG) -->
+            <div id="segmentToggleWrap" style="display:none;" class="inline-flex items-center p-xs rounded-md bg-light-surface-container border border-light-outline-variant">
+              <button type="button" id="segModeBoth" onclick="setSegmentMode('BOTH')" class="px-md py-xs rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                Both Segments
+              </button>
+              <button type="button" id="segModeSalaried" onclick="setSegmentMode('SALARIED')" class="px-md py-xs rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                Salaried Only
+              </button>
+              <button type="button" id="segModeSelfEmployed" onclick="setSegmentMode('SELF_EMPLOYED')" class="px-md py-xs rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer">
+                Self Employed Only
+              </button>
+            </div>
+
+            <!-- Journey Type Filter (Open Market vs PA) -->
             <div id="journeyTypeToggleWrap" style="display:none;" class="inline-flex items-center p-xs rounded-md bg-light-surface-container border border-light-outline-variant">
               <button type="button" id="jModeOpenMarket" onclick="setJourneyMode('OPEN_MARKET')" class="px-md py-xs rounded font-label text-label-sm transition-colors duration-state-change cursor-pointer">
                 Open Market Journey (incl. VKYC)
@@ -350,7 +369,7 @@
         "name": "Lead Creation & Personal Details (PD)",
         "stageTag": "LOAN_DETAIL → PERSONAL_DETAIL",
         "ownerTag": "PB Platform",
-        "apis": "PB Lead Creation & Personal Details Capture (Privacy Policy, Bureau & Aadhaar-Linked Mobile Consent)",
+        "apis": "PB Lead Creation & Personal Details Capture (Privacy Policy, Bureau & KYC Consent)",
         "screenUrl": "",
         "journeyScope": "ALL",
         "conditionNote": "Captures PB Privacy Policy + OTP verification and ABFL bureau/Digilocker consent.",
@@ -570,16 +589,16 @@
         ]
       },
       {
-        "name": "KYC Verification (Selfie + Digilocker / Aadhaar)",
+        "name": "KYC Verification (Selfie + Digilocker)",
         "stageTag": "KYC_PENDING → KYC_SUCCESS (APPROVED)",
         "ownerTag": "FIBE KYC Redirection",
         "apis": "kycRedirection API (Drop recovery via SSORedirection API)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "3-step KYC on partner flow: Live Selfie capture followed by Digilocker / Aadhaar XML verification.",
+        "conditionNote": "3-step KYC on partner flow: Live Selfie capture followed by Digilocker identity verification.",
         "fields": [
           "Camera Access & Live Selfie",
-          "Digilocker Aadhaar Authentication & OTP",
+          "Digilocker Authentication & OTP",
           "Digilocker Security PIN"
         ]
       },
@@ -626,23 +645,37 @@
     ]
   },
   "SMFG": {
-    "whimsicalUrl": "",
-    "screensDeckUrl": "https://docs.google.com/presentation/d/1RX5BQnxbp1-M7-WA1A__LDoygRVRm_98mSGly-5uhA0/edit?slide=id.g3aa185a99e7_0_4#slide=id.g3aa185a99e7_0_4",
-    "deckNote": "SMFG End-to-End Journey: Covers PAN/PD/ED, Soft Offer BRE Polling, Plan Selection, Digilocker + Selfie Redirection, Address & References, Consolidated App Push (Penny Drop/Hunter/BRE checks), and E-Mandate/E-Sign.",
+    "whimsicalUrl": "https://whimsical.com/paisabazaar5/smfg-pb-FTWExNowHLHD9EHk2YcoWG",
+    "screensDeckUrl": "https://docs.google.com/presentation/d/1tWKA3MuNF_vMlWfoodx93mOjs4Sr-agHXJvXzoS57Sg/edit?slide=id.g3dda993fc2c_0_29&pli=1#slide=id.g3dda993fc2c_0_29",
+    "deckNote": "Key Highlight (SMFG New Journey): The Additional Details Page (Slide 4) dynamically branches based on Employment Type — capturing Employer & Official Work Details for Salaried vs Business / Profession Details for Self Employed. All other 8 steps remain identical across both segments.",
     "screens": [
       {
-        "name": "Lead, PAN Verification & Personal Details (PD)",
-        "stageTag": "LOAN_DETAIL → PAN_DETAILS → PERSONAL_DETAIL",
+        "name": "Lead Creation & PAN Verification",
+        "stageTag": "LOAN_DETAIL → PAN_DETAILS",
         "ownerTag": "PB → SMFG API",
         "apis": "ACCESS_TOKEN, PAN_DETAILS Verification",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Validates PAN and captures customer personal details along with SMFG bureau, CERSAI/Digilocker & non-PEP declaration.",
+        "conditionNote": "Initiates lead on PB, generates SMFG OAuth token, and validates customer PAN.",
         "fields": [
           "Mobile Number & OTP",
-          "PAN Number (PAN Verification)",
-          "Full Name, DOB & Gender",
-          "Current Pincode & SMFG Bureau/KYC Consent"
+          "PAN Number (NSDL / Partner PAN Verification)",
+          "Pre-Approved / Landing Consent"
+        ]
+      },
+      {
+        "name": "Personal Details (PD Submit)",
+        "stageTag": "PERSONAL_DETAIL",
+        "ownerTag": "PB UI Screen",
+        "apis": "PB Personal Details Capture (Synced to SMFG SoftOffer BRE)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Captures personal demographics along with SMFG bureau, CERSAI/Digilocker & non-PEP declaration.",
+        "fields": [
+          "Full Name (as per PAN)",
+          "Date of Birth & Gender",
+          "Personal Email & Current Pincode",
+          "SMFG Bureau, KYC & Non-PEP Declaration"
         ]
       },
       {
@@ -652,78 +685,117 @@
         "apis": "BRE APIs - SoftOffer (SOFT_OFFER), Status Polling (STATUS)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Submits employment & income details to generate SMFG Soft Offer via async status polling.",
+        "conditionNote": "Submits Salaried or Self-Employed income profile to SMFG SoftOffer BRE and polls STATUS for soft offer generation.",
         "fields": [
-          "Employment Type & Industry Confirmation",
-          "Employer Name & Work Email",
-          "Monthly Net Income"
+          "Employment Type (Salaried / Self Employed)",
+          "Monthly Net Income / Annual Turnover",
+          "Employer / Business Name",
+          "Restricted Industry Exclusion Check"
         ]
       },
       {
         "name": "Offer Selection & Digilocker + Selfie Redirection",
-        "stageTag": "OFFER_SELECTED → INITIATE_KYC → FETCH_KYC",
+        "stageTag": "OFFER_SELECTED → INITIATE_KYC → KYC_SELFIE_CALLBACK → FETCH_KYC",
         "ownerTag": "PB + SMFG eKYC Redirection",
         "apis": "Digilocker and Selfie Redirection - initiateekyc (INITIATE_KYC), fetchekyc (FETCH_KYC / KYC_STATUS) for Polling",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Customer selects loan amount & tenure, then completes Live Selfie liveliness and Digilocker eKYC via redirection.",
+        "conditionNote": "Customer selects Loan Amount & Tenure plan, then redirects to SMFG eKYC module for Live Selfie liveliness + Digilocker KYC.",
         "fields": [
           "Loan Amount & Tenure Plan Selection",
           "Live Selfie Capture (Liveliness Check)",
-          "Digilocker Aadhaar Consent & OTP"
+          "Digilocker KYC Consent & OTP"
         ]
       },
       {
-        "name": "Address Confirmation & Reference Details",
-        "stageTag": "ADDRESS_DETAIL / ADD_NEW_ADDRESS → REFERENCES",
-        "ownerTag": "PB UI Screens",
-        "apis": "Captured on PB UI (DIGILOCKER_ADDRESS / CURRENT_ADDRESS + REFERENCES) & pushed in APP_PUSH",
+        "name": "Address Confirmation Page",
+        "stageTag": "ADDRESS_DETAIL / ADD_NEW_ADDRESS (LOCATION_MISMATCH Check)",
+        "ownerTag": "PB UI Screen",
+        "apis": "PB Address Capture & Pincode Serviceability Check (DIGILOCKER_ADDRESS / CURRENT_ADDRESS)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Validates KYC-fetched address / pincode serviceability and collects two personal/family references.",
+        "conditionNote": "Confirms Digilocker-fetched permanent address or adds Current Residential Address with serviceable pincode validation.",
         "fields": [
-          "KYC Address Confirmation / New Current Address",
-          "Pincode Check",
-          "Reference 1 & Reference 2 Name, Mobile & Relation"
+          "Digilocker Fetched Address Confirmation",
+          "Current Residential Address (if different)",
+          "Current Pincode & Residence Type"
         ]
       },
       {
-        "name": "Bank Details & Consolidated App Push",
-        "stageTag": "APP_PUSH → APP_PUSH_CALLBACK",
-        "ownerTag": "PB → SMFG API",
-        "apis": "App Push API (APP_PUSH + PENNY_DROP + STATUS Polling — shares Reference, Address & Bank Details)",
+        "name": "Additional Details Page (Salaried vs Self Employed)",
+        "stageTag": "CUSTOMER_DETAILS (ADDITIONAL_DETAILS)",
+        "ownerTag": "PB UI Screen (Segment-Branched)",
+        "isHighlightedDiff": true,
+        "highlightBadge": "Major Difference: Salaried vs Self Employed",
+        "apis": "Captured on PB Additional Page (CUSTOMER_DETAILS) & pushed downstream in Consolidated APP_PUSH",
+        "screenUrl": "https://docs.google.com/presentation/d/1tWKA3MuNF_vMlWfoodx93mOjs4Sr-agHXJvXzoS57Sg/edit?slide=id.g3dda993fc2c_0_29&pli=1#slide=id.g3dda993fc2c_0_29",
+        "journeyScope": "ALL",
+        "conditionNote": "ONLY major UI & field difference across the SMFG journey: dynamically renders Salaried work fields vs Self-Employed business fields based on Employment Type.",
+        "segmentSplit": {
+          "salariedTitle": "For Salaried Customers",
+          "salariedFields": [
+            "Employer / Company Name",
+            "Official Work Email ID",
+            "Office / Work Address & Pincode",
+            "Designation & Work Experience",
+            "Father / Mother / Spouse Name & Marital Status"
+          ],
+          "selfEmployedTitle": "For Self-Employed Customers",
+          "selfEmployedFields": [
+            "Business / Firm Name & Constitution Type",
+            "Nature of Business / Industry Segment",
+            "Business / Office Address & Pincode",
+            "Business Vintage (Years in Business)",
+            "Father / Mother / Spouse Name & Marital Status"
+          ]
+        },
+        "fields": [
+          "Marital Status & Father/Mother Name",
+          "Salaried: Employer, Official Email, Office Address & Designation",
+          "Self Employed: Business Name, Nature of Business, Vintage & Office Address"
+        ]
+      },
+      {
+        "name": "Reference Details Page",
+        "stageTag": "REFERENCES",
+        "ownerTag": "PB UI Screen",
+        "apis": "Captured on PB References Screen & shared with SMFG in Consolidated APP_PUSH",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Pushes all captured Reference and Bank details to SMFG; runs Penny Drop, Dual Aadhaar, KYC DOB, Hunter FCU & STP/NSTP checks.",
+        "conditionNote": "Collects two distinct personal/relative references prior to bank verification.",
+        "fields": [
+          "Reference 1 Name, Mobile & Relationship",
+          "Reference 2 Name, Mobile & Relationship",
+          "Reference Address / Pincode"
+        ]
+      },
+      {
+        "name": "Bank Details Page & Consolidated App Push",
+        "stageTag": "APP_PUSH → PENNY_DROP → APP_PUSH_CALLBACK",
+        "ownerTag": "PB → SMFG API",
+        "apis": "App Push API all details of Additional Page, Reference and Bank Details shared (APP_PUSH + PENNY_DROP + STATUS Polling)",
+        "screenUrl": "",
+        "journeyScope": "ALL",
+        "conditionNote": "Pushes Additional Details, Address, References & Bank A/C to SMFG; triggers Penny Drop (re-triggers APP_PUSH with new bank A/C on failure), Hunter FCU & STP/NSTP checks.",
         "fields": [
           "Account Holder Name",
           "Bank Account Number",
-          "IFSC Code"
+          "IFSC Code",
+          "Bank Account Type"
         ]
       },
       {
-        "name": "Mandate & E-Sign Widget",
-        "stageTag": "INITIATE_MANDATE → MANDATE_STATUS → MANDATE_COMPLETED",
-        "ownerTag": "SMFG Mandate / E-Sign",
-        "apis": "Mandate - initiateMandate (INITIATE_MANDATE), FetchMandate (MANDATE_STATUS) for Polling",
+        "name": "Mandate, Loan Agreement E-Sign & Disbursal Status",
+        "stageTag": "INITIATE_MANDATE → MANDATE_STATUS → THANK_YOU_SCREEN",
+        "ownerTag": "SMFG Mandate / E-Sign Redirection",
+        "apis": "Mandate - initiateMandate (INITIATE_MANDATE), FetchMandate (MANDATE_STATUS) & STATUS Polling",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Completes e-Mandate and agreement E-Sign (includes Device Intelligence check).",
+        "conditionNote": "Review Loan Plan, Auto-Debit e-Mandate & Agreement E-Sign managed at SMFG's end (with Device Intelligence check), routing to SMFG Thank You / Disbursal Confirmation screen.",
         "fields": [
-          "e-Mandate Mode (Netbanking / Debit Card / UPI)",
-          "Loan Agreement E-Sign OTP"
-        ]
-      },
-      {
-        "name": "Disbursement Status & Thank You Screen",
-        "stageTag": "THANK_YOU_SCREEN / DISBURSAL",
-        "ownerTag": "PB / SMFG Confirmation",
-        "apis": "STATUS Polling (DISBURSAL / UTR Confirmation)",
-        "screenUrl": "",
-        "journeyScope": "ALL",
-        "conditionNote": "Displays SMFG Thank You / Onboarding Confirmation once mandate & e-sign succeed.",
-        "fields": [
-          "Application Reference / LAN Summary"
+          "Review Loan Plan & KFS Acceptance",
+          "e-Mandate Authentication (Netbanking / Debit Card / UPI)",
+          "Agreement E-Sign OTP & Final Disbursal Status"
         ]
       }
     ]
@@ -783,9 +855,9 @@
         "apis": "Axis Navigator KYC Module (NTB/ETB eKYC+vKYC OR ETB BANK_KYC_BY_OTP)",
         "screenUrl": "",
         "journeyScope": "ALL",
-        "conditionNote": "Branched KYC inside Axis Navigator: Path A (NTB / eligible ETB) runs Aadhaar eKYC followed by Video KYC (vKYC); Path B (ETB) completes instant BANK_KYC_BY_OTP.",
+        "conditionNote": "Branched KYC inside Axis Navigator: Path A (NTB / eligible ETB) runs eKYC followed by Video KYC (vKYC); Path B (ETB) completes instant BANK_KYC_BY_OTP.",
         "fields": [
-          "Path A (NTB/ETB): Aadhaar eKYC + Agent vKYC",
+          "Path A (NTB/ETB): eKYC + Agent vKYC",
           "Path B (ETB Only): Registered Mobile BANK_KYC_BY_OTP"
         ]
       },
@@ -806,12 +878,14 @@
   }
 }/*__DATA_END__*/;
 
-    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v7"/*__STORAGE_END__*/;
+    const STORAGE_KEY = /*__STORAGE_START__*/"screen_api_mapping_v8"/*__STORAGE_END__*/;
     let data = loadData();
-    let activePartner = "ABFL";
+    let activePartner = "SMFG";
     if (!data[activePartner]) activePartner = Object.keys(data)[0];
     let editMode = false;
     let journeyMode = "OPEN_MARKET";
+    // Segment filter for Salaried vs Self Employed comparison (BOTH | SALARIED | SELF_EMPLOYED)
+    let segmentMode = "BOTH";
 
     function loadData() {
       try {
@@ -863,8 +937,17 @@
       renderAll();
     }
 
+    function setSegmentMode(mode) {
+      segmentMode = mode;
+      renderAll();
+    }
+
     function hasOpenMarketOnlySteps(partner) {
       return (data[partner]?.screens || []).some((s) => s.journeyScope === "OPEN_MARKET_ONLY");
+    }
+
+    function hasSegmentSplitSteps(partner) {
+      return (data[partner]?.screens || []).some((s) => Boolean(s.segmentSplit));
     }
 
     function toggleEditMode() {
@@ -928,6 +1011,17 @@
       renderAll();
     }
 
+    function getStepFieldCount(screen) {
+      if (screen.segmentSplit) {
+        const sal = screen.segmentSplit.salariedFields?.length || 0;
+        const se = screen.segmentSplit.selfEmployedFields?.length || 0;
+        if (segmentMode === "SALARIED") return sal;
+        if (segmentMode === "SELF_EMPLOYED") return se;
+        return sal + se;
+      }
+      return screen.fields ? screen.fields.length : 0;
+    }
+
     function getActiveScreens(partner, respectJourneyFilter = false) {
       return (data[partner]?.screens || []).filter((s) => {
         if (!s.apis || s.apis.trim() === "-") return false;
@@ -941,7 +1035,7 @@
     function renderSummaryStats() {
       const partnerObj = data[activePartner] || {};
       const activeSteps = getActiveScreens(activePartner, true);
-      const totalFields = activeSteps.reduce((acc, s) => acc + (s.fields ? s.fields.length : 0), 0);
+      const totalFields = activeSteps.reduce((acc, s) => acc + getStepFieldCount(s), 0);
       const linkedCount = (partnerObj.whimsicalUrl ? 1 : 0) + (partnerObj.screensDeckUrl ? 1 : 0);
 
       document.getElementById("statPartnerName").textContent = activePartner;
@@ -959,12 +1053,19 @@
 
       steps.forEach((step, i) => {
         const isOM = step.journeyScope === "OPEN_MARKET_ONLY";
+        const isDiff = Boolean(step.isHighlightedDiff || step.segmentSplit);
         const pill = document.createElement("button");
         pill.type = "button";
-        pill.className = isOM
-          ? "inline-flex items-center gap-xs px-sm py-xs rounded bg-amber-soft text-amber-text border border-amber-border font-label text-label-sm whitespace-nowrap hover:opacity-90 cursor-pointer shrink-0"
-          : "inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm whitespace-nowrap hover:bg-primary-soft hover:text-light-primary cursor-pointer shrink-0";
-        pill.innerHTML = `<span class="px-xs rounded-full ${isOM ? "bg-amber-border text-amber-text" : "bg-primary-soft text-light-primary"}">${i + 1}</span><span>${escapeHtml(step.name)}</span>`;
+        if (isDiff) {
+          pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded bg-indigo-soft text-indigo-text border-2 border-indigo-border font-label text-label-sm whitespace-nowrap hover:opacity-90 cursor-pointer shrink-0";
+          pill.innerHTML = `<span class="px-xs rounded-full bg-indigo-border text-indigo-text">${i + 1}</span><span>★ ${escapeHtml(step.name)}</span>`;
+        } else if (isOM) {
+          pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded bg-amber-soft text-amber-text border border-amber-border font-label text-label-sm whitespace-nowrap hover:opacity-90 cursor-pointer shrink-0";
+          pill.innerHTML = `<span class="px-xs rounded-full bg-amber-border text-amber-text">${i + 1}</span><span>${escapeHtml(step.name)}</span>`;
+        } else {
+          pill.className = "inline-flex items-center gap-xs px-sm py-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant font-label text-label-sm whitespace-nowrap hover:bg-primary-soft hover:text-light-primary cursor-pointer shrink-0";
+          pill.innerHTML = `<span class="px-xs rounded-full bg-primary-soft text-light-primary">${i + 1}</span><span>${escapeHtml(step.name)}</span>`;
+        }
         pill.onclick = () => {
           const target = document.getElementById(`step-card-${i + 1}`);
           if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1002,6 +1103,7 @@
         btn.onclick = () => {
           activePartner = partner;
           journeyMode = "OPEN_MARKET";
+          segmentMode = "BOTH";
           renderAll();
         };
         wrap.appendChild(btn);
@@ -1154,6 +1256,71 @@
         </div>`;
     }
 
+    function renderSegmentSplitCards(screen) {
+      if (!screen.segmentSplit) return "";
+      const sal = screen.segmentSplit;
+      const showSal = segmentMode === "BOTH" || segmentMode === "SALARIED";
+      const showSe = segmentMode === "BOTH" || segmentMode === "SELF_EMPLOYED";
+      const gridCols = (showSal && showSe) ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1";
+
+      return `
+        <div class="flex flex-col gap-sm pt-xs">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-indigo-text text-body-lg" aria-hidden="true">call_split</span>
+            <span class="font-label text-label-sm uppercase text-indigo-text">Employment Type Field Comparison (Additional Page Difference)</span>
+          </div>
+          <div class="grid ${gridCols} gap-md">
+            ${showSal ? `
+              <div class="rounded-md bg-light-surface-container-lowest border-2 border-teal-border p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-xs">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-teal-soft text-teal-text font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">badge</span>
+                    <span>${escapeHtml(sal.salariedTitle || "For Salaried")}</span>
+                  </span>
+                  <span class="text-body-sm text-light-on-surface-variant">${(sal.salariedFields || []).length} fields</span>
+                </div>
+                <div class="flex flex-wrap gap-xs">
+                  ${(sal.salariedFields || []).map((f) => `
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-teal-soft text-teal-text font-label text-label-sm">${escapeHtml(f)}</span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+            ${showSe ? `
+              <div class="rounded-md bg-light-surface-container-lowest border-2 border-indigo-border p-md flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-xs">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-indigo-soft text-indigo-text font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">storefront</span>
+                    <span>${escapeHtml(sal.selfEmployedTitle || "For Self Employed")}</span>
+                  </span>
+                  <span class="text-body-sm text-light-on-surface-variant">${(sal.selfEmployedFields || []).length} fields</span>
+                </div>
+                <div class="flex flex-wrap gap-xs">
+                  ${(sal.selfEmployedFields || []).map((f) => `
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-indigo-soft text-indigo-text font-label text-label-sm">${escapeHtml(f)}</span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSegmentToggle() {
+      const wrap = document.getElementById("segmentToggleWrap");
+      if (!hasSegmentSplitSteps(activePartner)) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "inline-flex";
+      const activeCls = "px-md py-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-sm transition-colors duration-state-change cursor-pointer";
+      const idleCls = "px-md py-xs rounded bg-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change cursor-pointer";
+      document.getElementById("segModeBoth").className = segmentMode === "BOTH" ? activeCls : idleCls;
+      document.getElementById("segModeSalaried").className = segmentMode === "SALARIED" ? activeCls : idleCls;
+      document.getElementById("segModeSelfEmployed").className = segmentMode === "SELF_EMPLOYED" ? activeCls : idleCls;
+    }
+
     function renderJourneyToggle() {
       const wrap = document.getElementById("journeyTypeToggleWrap");
       if (!hasOpenMarketOnlySteps(activePartner) && !editMode) {
@@ -1173,6 +1340,7 @@
     }
 
     function renderScreens() {
+      renderSegmentToggle();
       renderJourneyToggle();
       const partnerObj = data[activePartner];
       const allScreens = partnerObj.screens || [];
@@ -1188,12 +1356,17 @@
 
         visibleStepNumber++;
         const isOpenMarketOnly = screen.journeyScope === "OPEN_MARKET_ONLY";
+        const isHighlightedDiff = Boolean(screen.isHighlightedDiff || screen.segmentSplit);
 
         const card = document.createElement("article");
         card.id = `step-card-${visibleStepNumber}`;
-        card.className = isOpenMarketOnly
-          ? "bg-light-surface-container-low border-2 border-amber-border rounded-md p-md flex flex-col gap-md"
-          : "bg-light-surface-container-low border border-light-outline-variant rounded-md p-md flex flex-col gap-md";
+        if (isHighlightedDiff) {
+          card.className = "bg-indigo-soft/40 border-2 border-indigo-border rounded-md p-md flex flex-col gap-md shadow-sm";
+        } else if (isOpenMarketOnly) {
+          card.className = "bg-light-surface-container-low border-2 border-amber-border rounded-md p-md flex flex-col gap-md";
+        } else {
+          card.className = "bg-light-surface-container-low border border-light-outline-variant rounded-md p-md flex flex-col gap-md";
+        }
 
         if (editMode) {
           card.innerHTML = `
@@ -1205,6 +1378,9 @@
               <div class="flex flex-wrap items-center gap-xs">
                 <button type="button" title="Move Up" class="px-sm py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer" onclick="moveScreen(${idx}, -1)">↑</button>
                 <button type="button" title="Move Down" class="px-sm py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer" onclick="moveScreen(${idx}, 1)">↓</button>
+                <button type="button" class="px-sm py-xs rounded ${screen.segmentSplit ? "bg-indigo-soft text-indigo-text border border-indigo-border" : "bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant"} font-label text-label-sm cursor-pointer" onclick="toggleSegmentSplit(${idx})">
+                  ${screen.segmentSplit ? "★ Salaried/SE Split: ON" : "+ Salaried/SE Split"}
+                </button>
                 <select onchange="updateScreen(${idx}, 'journeyScope', this.value)" class="px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
                   <option value="ALL" ${screen.journeyScope !== "OPEN_MARKET_ONLY" ? "selected" : ""}>All Journeys</option>
                   <option value="OPEN_MARKET_ONLY" ${screen.journeyScope === "OPEN_MARKET_ONLY" ? "selected" : ""}>Open Market Journey Only</option>
@@ -1238,35 +1414,80 @@
               </div>
               <div class="flex flex-col gap-xs">
                 <label class="font-label text-label-sm uppercase text-light-on-surface-variant">Flow Logic / Branching Note</label>
-                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.conditionNote || "")}" placeholder="e.g. Triggered on NSTP or Open Market only" onchange="updateScreen(${idx}, 'conditionNote', this.value)" />
+                <input class="w-full px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none" value="${escapeHtml(screen.conditionNote || "")}" placeholder="e.g. Major difference between Salaried and Self Employed" onchange="updateScreen(${idx}, 'conditionNote', this.value)" />
               </div>
             </div>
 
-            <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
-              <div class="flex flex-wrap gap-xs">
-                ${(screen.fields || []).map((f, fIdx) => `
-                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">
-                    <span>${escapeHtml(f)}</span>
-                    <button type="button" onclick="removeField(${idx}, ${fIdx})" title="Remove" class="text-light-secondary hover:text-light-error font-label text-label-md leading-none cursor-pointer">×</button>
-                  </span>
-                `).join("")}
+            ${screen.segmentSplit ? `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-md p-md rounded bg-light-surface-container-lowest border border-indigo-border">
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm uppercase text-teal-text">Salaried Fields</span>
+                  <div class="flex flex-wrap gap-xs">
+                    ${(screen.segmentSplit.salariedFields || []).map((f, fIdx) => `
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-teal-soft text-teal-text font-label text-label-sm">
+                        <span>${escapeHtml(f)}</span>
+                        <button type="button" onclick="removeSegmentField(${idx}, 'salariedFields', ${fIdx})" class="cursor-pointer font-bold">×</button>
+                      </span>
+                    `).join("")}
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs">
+                    <input class="flex-1 px-md py-xs rounded border border-light-outline-variant text-body-sm" id="newSalField-${idx}" placeholder="Add Salaried field" onkeydown="if(event.key==='Enter') addSegmentField(${idx}, 'salariedFields', 'newSalField-${idx}')" />
+                    <button type="button" class="px-md py-xs rounded bg-teal-soft text-teal-text font-label text-label-sm cursor-pointer" onclick="addSegmentField(${idx}, 'salariedFields', 'newSalField-${idx}')">Add</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm uppercase text-indigo-text">Self-Employed Fields</span>
+                  <div class="flex flex-wrap gap-xs">
+                    ${(screen.segmentSplit.selfEmployedFields || []).map((f, fIdx) => `
+                      <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-indigo-soft text-indigo-text font-label text-label-sm">
+                        <span>${escapeHtml(f)}</span>
+                        <button type="button" onclick="removeSegmentField(${idx}, 'selfEmployedFields', ${fIdx})" class="cursor-pointer font-bold">×</button>
+                      </span>
+                    `).join("")}
+                  </div>
+                  <div class="flex items-center gap-xs pt-xs">
+                    <input class="flex-1 px-md py-xs rounded border border-light-outline-variant text-body-sm" id="newSeField-${idx}" placeholder="Add Self-Employed field" onkeydown="if(event.key==='Enter') addSegmentField(${idx}, 'selfEmployedFields', 'newSeField-${idx}')" />
+                    <button type="button" class="px-md py-xs rounded bg-indigo-soft text-indigo-text font-label text-label-sm cursor-pointer" onclick="addSegmentField(${idx}, 'selfEmployedFields', 'newSeField-${idx}')">Add</button>
+                  </div>
+                </div>
               </div>
-              <div class="flex items-center gap-xs max-w-sm pt-xs">
-                <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none" id="newField-${idx}" placeholder="Add required field (e.g. PAN)" onkeydown="if(event.key==='Enter') addField(${idx})" />
-                <button type="button" class="px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer" onclick="addField(${idx})">Add</button>
+            ` : `
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields</span>
+                <div class="flex flex-wrap gap-xs">
+                  ${(screen.fields || []).map((f, fIdx) => `
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">
+                      <span>${escapeHtml(f)}</span>
+                      <button type="button" onclick="removeField(${idx}, ${fIdx})" title="Remove" class="text-light-secondary hover:text-light-error font-label text-label-md leading-none cursor-pointer">×</button>
+                    </span>
+                  `).join("")}
+                </div>
+                <div class="flex items-center gap-xs max-w-sm pt-xs">
+                  <input class="flex-1 px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none" id="newField-${idx}" placeholder="Add required field (e.g. PAN)" onkeydown="if(event.key==='Enter') addField(${idx})" />
+                  <button type="button" class="px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change cursor-pointer" onclick="addField(${idx})">Add</button>
+                </div>
               </div>
-            </div>
+            `}
           `;
         } else {
-          const previewLabel = isOpenMarketOnly ? `${screen.name} Screen (Open Market Journey Only)` : `${screen.name} UI Screen`;
+          const previewLabel = isHighlightedDiff
+            ? `${screen.name} — Slide 4 (Salaried vs Self Employed)`
+            : (isOpenMarketOnly ? `${screen.name} Screen (Open Market Journey Only)` : `${screen.name} UI Screen`);
+
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-sm">
               <div class="flex flex-wrap items-center gap-sm">
-                <span class="px-sm py-xs rounded-full bg-primary-soft text-light-primary font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
+                <span class="px-sm py-xs rounded-full ${isHighlightedDiff ? "bg-indigo-soft text-indigo-text border border-indigo-border" : "bg-primary-soft text-light-primary"} font-label text-label-sm tabular-nums whitespace-nowrap">Step ${visibleStepNumber}</span>
                 <h3 class="font-headline text-headline-sm text-light-on-surface">${escapeHtml(screen.name)}</h3>
                 ${screen.ownerTag ? `
                   <span class="px-sm py-xs rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-sm">${escapeHtml(screen.ownerTag)}</span>
+                ` : ""}
+                ${isHighlightedDiff ? `
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-indigo-soft text-indigo-text border border-indigo-border font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+                    <span>${escapeHtml(screen.highlightBadge || "Key Difference: Salaried vs Self Employed")}</span>
+                  </span>
                 ` : ""}
                 ${isOpenMarketOnly ? `
                   <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-soft text-amber-text border border-amber-border font-label text-label-sm">
@@ -1281,15 +1502,15 @@
                 ` : ""}
                 ${screen.screenUrl ? `
                   <a href="${escapeHtml(screen.screenUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-xs px-md py-xs rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-                    <span>Open ${isOpenMarketOnly ? "Open Market " : ""}Screen</span>
+                    <span>Open Screen</span>
                     <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
                   </a>` : ""}
               </div>
             </div>
 
             ${screen.conditionNote ? `
-              <div class="px-md py-xs rounded ${isOpenMarketOnly ? "bg-amber-soft border border-amber-border text-amber-text" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant"} text-body-sm flex items-center gap-xs">
-                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">${isOpenMarketOnly ? "policy" : "alt_route"}</span>
+              <div class="px-md py-xs rounded ${isHighlightedDiff ? "bg-indigo-soft border border-indigo-border text-indigo-text font-medium" : (isOpenMarketOnly ? "bg-amber-soft border border-amber-border text-amber-text" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant")} text-body-sm flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">${isHighlightedDiff ? "compare_arrows" : (isOpenMarketOnly ? "policy" : "alt_route")}</span>
                 <span>${escapeHtml(screen.conditionNote)}</span>
               </div>
             ` : ""}
@@ -1299,17 +1520,19 @@
               <div class="px-md py-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface whitespace-pre-wrap">${escapeHtml(screen.apis)}</div>
             </div>
 
-            <div class="flex flex-col gap-xs">
-              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields &amp; Consents</span>
-              <div class="flex flex-wrap gap-xs">
-                ${(screen.fields && screen.fields.length)
-                  ? screen.fields.map((f) => `
-                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">${escapeHtml(f)}</span>
-                  `).join("")
-                  : `<span class="text-body-sm text-light-on-surface-variant">No fields specified</span>`
-                }
+            ${screen.segmentSplit ? renderSegmentSplitCards(screen) : `
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Required UI Fields &amp; Consents</span>
+                <div class="flex flex-wrap gap-xs">
+                  ${(screen.fields && screen.fields.length)
+                    ? screen.fields.map((f) => `
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-soft text-light-secondary font-label text-label-sm">${escapeHtml(f)}</span>
+                    `).join("")
+                    : `<span class="text-body-sm text-light-on-surface-variant">No fields specified</span>`
+                  }
+                </div>
               </div>
-            </div>
+            `}
 
             ${renderScreenPreview(screen.screenUrl, previewLabel)}
           `;
@@ -1320,6 +1543,40 @@
       if (visibleStepNumber === 0) {
         container.innerHTML = `<div class="text-center p-lg text-body-md text-light-on-surface-variant">No active steps configured for <strong class="text-light-on-surface">${escapeHtml(activePartner)}</strong>. Click <strong>Add Journey Step</strong> to add one.</div>`;
       }
+    }
+
+    function toggleSegmentSplit(idx) {
+      const screen = data[activePartner].screens[idx];
+      if (screen.segmentSplit) {
+        delete screen.segmentSplit;
+        screen.isHighlightedDiff = false;
+      } else {
+        screen.isHighlightedDiff = true;
+        screen.highlightBadge = "Major Difference: Salaried vs Self Employed";
+        screen.segmentSplit = {
+          salariedTitle: "For Salaried Customers",
+          salariedFields: ["Employer Name", "Official Email ID", "Office Address & Pincode"],
+          selfEmployedTitle: "For Self-Employed Customers",
+          selfEmployedFields: ["Business / Firm Name", "Nature of Business", "Business Address & Vintage"]
+        };
+      }
+      persist();
+      renderAll();
+    }
+
+    function addSegmentField(idx, key, inputId) {
+      const input = document.getElementById(inputId);
+      const val = input.value.trim();
+      if (!val) return;
+      data[activePartner].screens[idx].segmentSplit[key].push(val);
+      persist();
+      renderAll();
+    }
+
+    function removeSegmentField(idx, key, fIdx) {
+      data[activePartner].screens[idx].segmentSplit[key].splice(fIdx, 1);
+      persist();
+      renderAll();
     }
 
     function moveScreen(idx, dir) {
@@ -1429,8 +1686,9 @@
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
       data = structuredClone(DEFAULT_DATA);
-      activePartner = "ABFL";
+      activePartner = "SMFG";
       journeyMode = "OPEN_MARKET";
+      segmentMode = "BOTH";
       renderAll();
       showToast("Reset to default");
     }
